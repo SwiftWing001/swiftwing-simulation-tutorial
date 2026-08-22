@@ -3,16 +3,16 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="description" content="None" /><link rel="canonical" href="https://SwiftWing001.github.io/swiftwing-simulation-tutorial/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="description" content="SwiftWing 基于 ROS、PX4 SITL 与 Gazebo Classic 的无人机仿真平台使用手册" /><meta name="author" content="SwiftWing 团队" /><link rel="canonical" href="https://swiftwing001.github.io/swiftwing-simulation-tutorial/" />
       <link rel="shortcut icon" href="img/favicon.ico" />
-    <title>swiftwing-simulation-tutorial</title>
+    <title>SwiftWing 仿真平台使用手册</title>
     <link rel="stylesheet" href="css/theme.css" />
     <link rel="stylesheet" href="css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
     
       <script>
         // Current page data
-        var mkdocs_page_name = "\u4e3b\u9875";
+        var mkdocs_page_name = "\u9996\u9875";
         var mkdocs_page_input_path = "index.md";
         var mkdocs_page_url = "/swiftwing-simulation-tutorial/";
       </script>
@@ -30,7 +30,7 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
-          <a href="." class="icon icon-home"> swiftwing-simulation-tutorial
+          <a href="." class="icon icon-home"> SwiftWing 仿真平台使用手册
         </a><div role="search">
   <form id ="rtd-search-form" class="wy-form" action="./search.html" method="get">
       <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
@@ -40,35 +40,44 @@
 
       <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-                <li class="toctree-l1 current"><a class="reference internal current" href="#">主页</a>
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">首页</a>
     <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#_1">平台组成</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_2">支持范围</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_3">推荐阅读顺序</a>
+    </li>
     </ul>
                 </li>
               </ul>
               <p class="caption"><span class="caption-text">环境配置</span></p>
               <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="1%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/">仿真平台环境配置</a>
+                  <li class="toctree-l1"><a class="reference internal" href="1%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/">本机环境配置</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="2%E4%BD%BF%E7%94%A8Docker%E9%83%A8%E7%BD%B2%E4%BB%BF%E7%9C%9F%E7%8E%AF%E5%A2%83/">使用Docker部署仿真环境</a>
-                  </li>
-              </ul>
-              <p class="caption"><span class="caption-text">使用教程</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="3%E4%BB%BF%E7%9C%9Fdemo%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/">仿真demo快速上手</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="4uav_controller%E5%8A%9F%E8%83%BD%E5%8C%85/">uav_controller功能包</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="5single_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">single_demo功能包</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="6multi_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">multi_demo功能包</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="7launch%E6%96%87%E4%BB%B6%E4%BD%BF%E7%94%A8/">launch文件使用</a>
+                  <li class="toctree-l1"><a class="reference internal" href="2%E4%BD%BF%E7%94%A8Docker%E9%83%A8%E7%BD%B2%E4%BB%BF%E7%9C%9F%E7%8E%AF%E5%A2%83/">Docker 环境</a>
                   </li>
               </ul>
-              <p class="caption"><span class="caption-text">其他</span></p>
               <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="8%E7%9B%B8%E5%85%B3%E9%93%BE%E6%8E%A5/">相关链接</a>
+                <li class="toctree-l1"><a class="reference internal" href="3%E4%BB%BF%E7%9C%9Fdemo%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/">快速开始</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">功能包</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="4uav_controller%E5%8A%9F%E8%83%BD%E5%8C%85/">uav_controller</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="5single_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">single_demo</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="6multi_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">multi_demo</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="7launch%E6%96%87%E4%BB%B6%E4%BD%BF%E7%94%A8/">Launch 文件</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="8%E7%9B%B8%E5%85%B3%E9%93%BE%E6%8E%A5/">相关链接与排查</a>
+                </li>
               </ul>
       </div>
     </div>
@@ -77,14 +86,14 @@
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
       <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href=".">swiftwing-simulation-tutorial</a>
+          <a href=".">SwiftWing 仿真平台使用手册</a>
         
       </nav>
       <div class="wy-nav-content">
         <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
     <li><a href="." class="icon icon-home" aria-label="Docs"></a></li>
-      <li class="breadcrumb-item active">主页</li>
+      <li class="breadcrumb-item active">首页</li>
     <li class="wy-breadcrumbs-aside">
     </li>
   </ul>
@@ -93,37 +102,70 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <h1 id="_1">目录</h1>
-<p><strong>环境配置：</strong> <br />
-&emsp;&emsp;<a href="1%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/">仿真平台环境配置</a><br />
-&emsp;&emsp;<a href="2%E4%BD%BF%E7%94%A8Docker%E9%83%A8%E7%BD%B2%E4%BB%BF%E7%9C%9F%E7%8E%AF%E5%A2%83/">使用Docker部署仿真环境</a><br />
-<strong>使用教程:</strong><br />
-&emsp;&emsp;<a href="3%E4%BB%BF%E7%9C%9Fdemo%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/">仿真demo快速上手</a>  <br />
-&emsp;&emsp;<a href="4uav_controller%E5%8A%9F%E8%83%BD%E5%8C%85/">uav_controller功能包</a><br />
-&emsp;&emsp;<a href="5single_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">single_demo功能包</a><br />
-&emsp;&emsp;<a href="6multi_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">multi_demo功能包</a><br />
-&emsp;&emsp;<a href="7launch%E6%96%87%E4%BB%B6%E4%BD%BF%E7%94%A8/">launch文件使用</a><br />
-<strong>其他:</strong><br />
-&emsp;&emsp;<a href="8%E7%9B%B8%E5%85%B3%E9%93%BE%E6%8E%A5/">相关链接</a>  </p>
-<p><strong>迅翼相关主页</strong><br />
-&emsp;&emsp;<a href="https://zhihu.com/people/swiftwing">知乎</a>: <u>https://zhihu.com/people/swiftwing</u><br />
-&emsp;&emsp;<a href="https://blog.csdn.net/2302_80148937">CSDN</a>: <u>https://blog.csdn.net/2302_80148937</u> <br />
-&emsp;&emsp;<a href="https://space.bilibili.com/3493294111722309">bilibili</a>: <u>https://space.bilibili.com/3493294111722309</u> <br />
-<strong>&emsp;&emsp;微信公众号:</strong><br />
-<img alt="" src="pic/wechat.jpg" /><br />
-<strong>&emsp;&emsp;课程服务:</strong><br />
-<img alt="" src="pic/course_wechat.jpg" /></p>
+                <h1 id="swiftwing">SwiftWing 仿真平台使用手册<a class="headerlink" href="#swiftwing" title="Permanent link">&para;</a></h1>
+<p>SwiftWing 仿真平台面向固定翼无人机的决策、规划与控制算法验证。平台基于 ROS Noetic、PX4 SITL 和 Gazebo Classic，将飞行状态获取、MAVROS 通信和基础控制封装为可复用模块，使上层算法能够通过统一的 ROS 话题接入。</p>
+<h2 id="_1">平台组成<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uav_controller</code></td>
+<td>固定翼、垂起固定翼和多旋翼的底层控制与状态封装</td>
+</tr>
+<tr>
+<td><code>single_demo</code></td>
+<td>圆、倾斜圆、Lissajous、多项式、螺旋上升等单机轨迹示例</td>
+</tr>
+<tr>
+<td><code>multi_demo</code></td>
+<td>领航—跟随与分布式一致性编队示例</td>
+</tr>
+<tr>
+<td><code>px4_launch</code></td>
+<td>单机和 6 机 PX4 SITL 启动文件</td>
+</tr>
+<tr>
+<td><code>docker</code></td>
+<td>固定版本环境的 Docker 构建模板</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">支持范围<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li>单机模型：固定翼 <code>plane_catapult</code>、垂起固定翼 <code>standard_vtol</code>、多旋翼 <code>iris</code>。</li>
+<li>单机轨迹：圆轨迹、倾斜圆、Lissajous 曲线、多项式轨迹、螺旋上升。</li>
+<li>多机示例：6 架固定翼或垂起固定翼的领航—跟随编队、分布式一致性编队。</li>
+<li>上层接口：速度向量与姿态指令两种控制输入。</li>
+</ul>
+<p>本手册对应源码中使用的 <code>PX4 v1.15.0 + Ubuntu 20.04 + ROS Noetic + Gazebo Classic</code> 组合。ROS 2、ArduPilot 和传感器扩展不属于当前版本的已提供功能。</p>
+<h2 id="_3">推荐阅读顺序<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ol>
+<li>按<a href="1%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/">本机环境配置</a>准备 ROS、PX4、MAVROS 和 Python 依赖。</li>
+<li>按<a href="3%E4%BB%BF%E7%9C%9Fdemo%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/">快速开始</a>完成第一次单机仿真。</li>
+<li>阅读<a href="5single_demo%E5%8A%9F%E8%83%BD%E5%8C%85/"><code>single_demo</code></a>并替换为自己的上层算法。</li>
+<li>需要多机仿真时，再阅读<a href="6multi_demo%E5%8A%9F%E8%83%BD%E5%8C%85/"><code>multi_demo</code></a>和<a href="7launch%E6%96%87%E4%BB%B6%E4%BD%BF%E7%94%A8/">Launch 文件</a>。</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">仿真安全说明</p>
+<p>仿真结果不能直接证明实机飞行安全。将算法迁移到实机前，请重新检查坐标系、单位、限幅、失控保护、通信链路和飞行场地，并先完成地面测试与低风险飞行验证。</p>
+</div>
               
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="1%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/" class="btn btn-neutral float-right" title="仿真平台环境配置">Next <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="1%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/" class="btn btn-neutral float-right" title="本机环境配置">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
     <!-- Copyright etc -->
+      <p>Copyright © 2026 深圳市牧空创新科技有限公司</p>
   </div>
 
   Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
@@ -161,5 +203,5 @@
 
 <!--
 MkDocs version : 1.6.1
-Build Date UTC : 2025-11-19 09:00:19.132134+00:00
+Build Date UTC : 2026-08-22 14:22:49.210889+00:00
 -->

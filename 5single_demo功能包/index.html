@@ -3,16 +3,16 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://SwiftWing001.github.io/swiftwing-simulation-tutorial/5single_demo%E5%8A%9F%E8%83%BD%E5%8C%85/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="SwiftWing 团队" /><link rel="canonical" href="https://swiftwing001.github.io/swiftwing-simulation-tutorial/5single_demo%E5%8A%9F%E8%83%BD%E5%8C%85/" />
       <link rel="shortcut icon" href="../img/favicon.ico" />
-    <title>single_demo功能包 - swiftwing-simulation-tutorial</title>
+    <title>single_demo - SwiftWing 仿真平台使用手册</title>
     <link rel="stylesheet" href="../css/theme.css" />
     <link rel="stylesheet" href="../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
     
       <script>
         // Current page data
-        var mkdocs_page_name = "single_demo\u529f\u80fd\u5305";
+        var mkdocs_page_name = "single_demo";
         var mkdocs_page_input_path = "5single_demo\u529f\u80fd\u5305.md";
         var mkdocs_page_url = "/swiftwing-simulation-tutorial/5single_demo%E5%8A%9F%E8%83%BD%E5%8C%85/";
       </script>
@@ -30,7 +30,7 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
-          <a href=".." class="icon icon-home"> swiftwing-simulation-tutorial
+          <a href=".." class="icon icon-home"> SwiftWing 仿真平台使用手册
         </a><div role="search">
   <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
       <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
@@ -40,41 +40,46 @@
 
       <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="..">主页</a>
+                <li class="toctree-l1"><a class="reference internal" href="..">首页</a>
                 </li>
               </ul>
               <p class="caption"><span class="caption-text">环境配置</span></p>
               <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../1%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/">仿真平台环境配置</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../1%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/">本机环境配置</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../2%E4%BD%BF%E7%94%A8Docker%E9%83%A8%E7%BD%B2%E4%BB%BF%E7%9C%9F%E7%8E%AF%E5%A2%83/">使用Docker部署仿真环境</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../2%E4%BD%BF%E7%94%A8Docker%E9%83%A8%E7%BD%B2%E4%BB%BF%E7%9C%9F%E7%8E%AF%E5%A2%83/">Docker 环境</a>
                   </li>
               </ul>
-              <p class="caption"><span class="caption-text">使用教程</span></p>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../3%E4%BB%BF%E7%9C%9Fdemo%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/">快速开始</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">功能包</span></p>
               <ul class="current">
-                  <li class="toctree-l1"><a class="reference internal" href="../3%E4%BB%BF%E7%9C%9Fdemo%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/">仿真demo快速上手</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../4uav_controller%E5%8A%9F%E8%83%BD%E5%8C%85/">uav_controller</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../4uav_controller%E5%8A%9F%E8%83%BD%E5%8C%85/">uav_controller功能包</a>
-                  </li>
-                  <li class="toctree-l1 current"><a class="reference internal current" href="#">single_demo功能包</a>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">single_demo</a>
     <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#1">1 功能包简介</a>
+    <li class="toctree-l2"><a class="reference internal" href="#_1">示例清单</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#2">2 文件说明</a>
+    <li class="toctree-l2"><a class="reference internal" href="#_2">启动方式</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#3">3 使用方法</a>
+    <li class="toctree-l2"><a class="reference internal" href="#_3">状态对象</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_4">新建自己的单机算法</a>
     </li>
     </ul>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../6multi_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">multi_demo功能包</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../7launch%E6%96%87%E4%BB%B6%E4%BD%BF%E7%94%A8/">launch文件使用</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../6multi_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">multi_demo</a>
                   </li>
               </ul>
-              <p class="caption"><span class="caption-text">其他</span></p>
               <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../8%E7%9B%B8%E5%85%B3%E9%93%BE%E6%8E%A5/">相关链接</a>
-                  </li>
+                <li class="toctree-l1"><a class="reference internal" href="../7launch%E6%96%87%E4%BB%B6%E4%BD%BF%E7%94%A8/">Launch 文件</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../8%E7%9B%B8%E5%85%B3%E9%93%BE%E6%8E%A5/">相关链接与排查</a>
+                </li>
               </ul>
       </div>
     </div>
@@ -83,15 +88,15 @@
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
       <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="..">swiftwing-simulation-tutorial</a>
+          <a href="..">SwiftWing 仿真平台使用手册</a>
         
       </nav>
       <div class="wy-nav-content">
         <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
     <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
-          <li class="breadcrumb-item">使用教程</li>
-      <li class="breadcrumb-item active">single_demo功能包</li>
+          <li class="breadcrumb-item">功能包</li>
+      <li class="breadcrumb-item active">single_demo</li>
     <li class="wy-breadcrumbs-aside">
     </li>
   </ul>
@@ -100,42 +105,125 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <h1 id="single_demo">single_demo功能包</h1>
-<h2 id="1">1 功能包简介</h2>
-<ul>
-<li><strong>single_demo功能包</strong>主要提供了一些基础的单机控制演示案例；</li>
-<li>该功能包内的控制演示案例主要基于GVF导航向量场来计算期望速度矢量；  </li>
-<li>该功能包不直接向MAVROS话题发送控制指令，而是发布上层控制指令，对于新手入门较为友好。期望控制指令由uav_contrller功能包中的<code>vector_fw.py</code>和<code>vector_vtol.py</code>启动的节点所接收，并由其发布姿态控制指令至MAVROS话题。</li>
-</ul>
-<h2 id="2">2 文件说明</h2>
-<ul>
-<li><code>scripts</code>目录下的.py文件为五个单机跟踪控制演示；</li>
-<li><code>gvf_lib</code>目录下为对应的导航向量场库文件。</li>
-</ul>
-<h2 id="3">3 使用方法</h2>
-<p>预先启动uav_controller功能包中的<code>vector_fw.py</code>节点文件。</p>
-<pre><code class="language-shell">rosrun uav_cntroller vector_fw.py
+                <h1 id="single_demo"><code>single_demo</code> 功能包<a class="headerlink" href="#single_demo" title="Permanent link">&para;</a></h1>
+<p><code>single_demo</code> 是单机上层算法的主要示例目录。示例通过 GVF（Guidance Vector Field，导航向量场）计算期望运动方向，再把速度或姿态指令发送给 <code>uav_controller</code>。</p>
+<h2 id="_1">示例清单<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>脚本</th>
+<th>轨迹</th>
+<th>默认巡航速度/高度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>circle_track.py</code></td>
+<td>平面圆</td>
+<td>15 m/s，目标高度 50 m</td>
+</tr>
+<tr>
+<td><code>inclinecircle_track.py</code></td>
+<td>倾斜平面与圆柱面的交线</td>
+<td>15 m/s，参数在脚本中定义</td>
+</tr>
+<tr>
+<td><code>lissajous_track.py</code></td>
+<td>三维 Lissajous 曲线</td>
+<td>15 m/s，参数在脚本中定义</td>
+</tr>
+<tr>
+<td><code>poly_track.py</code></td>
+<td>三维多项式轨迹</td>
+<td>15 m/s，控制点在脚本中定义</td>
+</tr>
+<tr>
+<td><code>spiraling_up.py</code></td>
+<td>螺旋上升</td>
+<td>15 m/s，高度随轨迹变化</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">启动方式<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>每种轨迹均提供固定翼、垂起固定翼和多旋翼 launch 文件，命名规则为：</p>
+<pre><code class="language-text">&lt;plane|vtol|rotor&gt;_&lt;trajectory&gt;.launch
 </code></pre>
-<p>1.启动节点文件(以<code>circle_track.py</code>为例)</p>
-<pre><code class="language-shell">rosrun single_demo circle_track.py
+<p>例如：</p>
+<pre><code class="language-bash">roslaunch single_demo plane_lissajous_track.launch
+roslaunch single_demo vtol_spiraling_up.launch
+roslaunch single_demo rotor_poly_track.launch
 </code></pre>
-<p>或直接在<code>scripts</code>目录下</p>
-<pre><code class="language-shell">python circle_track.py
+<p>运行这些命令前，需要先在另一个终端启动对应机型的 PX4 SITL。</p>
+<h2 id="_3">状态对象<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>示例中的 <code>uav</code> 类位于 <code>single_demo/scripts/uav_lib/spawn_uav.py</code>。常用属性包括：</p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>local_pose</code></td>
+<td>MAVROS 本地位置 <code>[x, y, z]</code></td>
+</tr>
+<tr>
+<td><code>global_pose</code></td>
+<td>经纬度与高度</td>
+</tr>
+<tr>
+<td><code>gazebo_pose</code></td>
+<td>Gazebo 真值位置</td>
+</tr>
+<tr>
+<td><code>local_vel</code></td>
+<td>本地坐标系速度</td>
+</tr>
+<tr>
+<td><code>global_vel</code></td>
+<td>全局/本地里程计速度</td>
+</tr>
+<tr>
+<td><code>body_vel</code></td>
+<td>机体系速度</td>
+</tr>
+<tr>
+<td><code>orientation</code></td>
+<td>四元数姿态</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td>MAVROS 连接、解锁和飞行模式状态</td>
+</tr>
+</tbody>
+</table>
+<p>发送控制指令：</p>
+<pre><code class="language-python">uav_handle.control_send([vx, vy, vz], &quot;vel&quot;)
+uav_handle.control_send([roll, pitch, yaw, force], &quot;att&quot;)
 </code></pre>
-<p>2.启动节点后，<code>circle_track.py</code>会根据gvf库，计算<strong>期望速度控制指令</strong>，并发布至<code>/control_signal/vector</code>话题</p>
-<p>3.若要使用att姿态控制，将<code>control_type = "vel"</code>改为<code>control_type = "att"</code>，<code>vector_sp</code>数据为<code>[roll, pitch, yaw, force]</code>。</p>
+<h2 id="_4">新建自己的单机算法<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ol>
+<li>复制最接近需求的示例脚本并修改节点名。</li>
+<li>保留 <code>uav</code> 状态对象和 <code>control_send()</code> 接口。</li>
+<li>在循环中读取状态、计算期望量，并以稳定频率持续发布。</li>
+<li>在 <code>single_demo/launch/</code> 中复制对应机型的 launch 文件，替换脚本名称。</li>
+<li>重新执行 <code>catkin_make</code>，再启动 PX4 SITL 和新示例。</li>
+</ol>
+<p>建议先从速度向量接口开始。只有在明确姿态定义、坐标系和纵向控制输入含义后，再直接发送姿态指令。</p>
               
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../4uav_controller%E5%8A%9F%E8%83%BD%E5%8C%85/" class="btn btn-neutral float-left" title="uav_controller功能包"><span class="icon icon-circle-arrow-left"></span> Previous</a>
-        <a href="../6multi_demo%E5%8A%9F%E8%83%BD%E5%8C%85/" class="btn btn-neutral float-right" title="multi_demo功能包">Next <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="../4uav_controller%E5%8A%9F%E8%83%BD%E5%8C%85/" class="btn btn-neutral float-left" title="uav_controller"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../6multi_demo%E5%8A%9F%E8%83%BD%E5%8C%85/" class="btn btn-neutral float-right" title="multi_demo">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
     <!-- Copyright etc -->
+      <p>Copyright © 2026 深圳市牧空创新科技有限公司</p>
   </div>
 
   Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.

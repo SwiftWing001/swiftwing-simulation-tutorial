@@ -3,16 +3,16 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://SwiftWing001.github.io/swiftwing-simulation-tutorial/8%E7%9B%B8%E5%85%B3%E9%93%BE%E6%8E%A5/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="SwiftWing 团队" /><link rel="canonical" href="https://swiftwing001.github.io/swiftwing-simulation-tutorial/8%E7%9B%B8%E5%85%B3%E9%93%BE%E6%8E%A5/" />
       <link rel="shortcut icon" href="../img/favicon.ico" />
-    <title>相关链接 - swiftwing-simulation-tutorial</title>
+    <title>相关链接与排查 - SwiftWing 仿真平台使用手册</title>
     <link rel="stylesheet" href="../css/theme.css" />
     <link rel="stylesheet" href="../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
     
       <script>
         // Current page data
-        var mkdocs_page_name = "\u76f8\u5173\u94fe\u63a5";
+        var mkdocs_page_name = "\u76f8\u5173\u94fe\u63a5\u4e0e\u6392\u67e5";
         var mkdocs_page_input_path = "8\u76f8\u5173\u94fe\u63a5.md";
         var mkdocs_page_url = "/swiftwing-simulation-tutorial/8%E7%9B%B8%E5%85%B3%E9%93%BE%E6%8E%A5/";
       </script>
@@ -30,7 +30,7 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
-          <a href=".." class="icon icon-home"> swiftwing-simulation-tutorial
+          <a href=".." class="icon icon-home"> SwiftWing 仿真平台使用手册
         </a><div role="search">
   <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
       <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
@@ -40,41 +40,58 @@
 
       <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="..">主页</a>
+                <li class="toctree-l1"><a class="reference internal" href="..">首页</a>
                 </li>
               </ul>
               <p class="caption"><span class="caption-text">环境配置</span></p>
               <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../1%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/">仿真平台环境配置</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../1%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/">本机环境配置</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../2%E4%BD%BF%E7%94%A8Docker%E9%83%A8%E7%BD%B2%E4%BB%BF%E7%9C%9F%E7%8E%AF%E5%A2%83/">使用Docker部署仿真环境</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../2%E4%BD%BF%E7%94%A8Docker%E9%83%A8%E7%BD%B2%E4%BB%BF%E7%9C%9F%E7%8E%AF%E5%A2%83/">Docker 环境</a>
                   </li>
               </ul>
-              <p class="caption"><span class="caption-text">使用教程</span></p>
               <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../3%E4%BB%BF%E7%9C%9Fdemo%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/">仿真demo快速上手</a>
+                <li class="toctree-l1"><a class="reference internal" href="../3%E4%BB%BF%E7%9C%9Fdemo%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/">快速开始</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">功能包</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../4uav_controller%E5%8A%9F%E8%83%BD%E5%8C%85/">uav_controller</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../4uav_controller%E5%8A%9F%E8%83%BD%E5%8C%85/">uav_controller功能包</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../5single_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">single_demo</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../5single_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">single_demo功能包</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../6multi_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">multi_demo功能包</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../7launch%E6%96%87%E4%BB%B6%E4%BD%BF%E7%94%A8/">launch文件使用</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../6multi_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">multi_demo</a>
                   </li>
               </ul>
-              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../7launch%E6%96%87%E4%BB%B6%E4%BD%BF%E7%94%A8/">Launch 文件</a>
+                </li>
+              </ul>
               <ul class="current">
-                  <li class="toctree-l1 current"><a class="reference internal current" href="#">相关链接</a>
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">相关链接与排查</a>
     <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#px4">PX4</a>
+    <li class="toctree-l2"><a class="reference internal" href="#_2">项目资源</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#mavros">MAVROS</a>
+    <li class="toctree-l2"><a class="reference internal" href="#_3">上游文档</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#_2">菜鸟教程</a>
+    <li class="toctree-l2"><a class="reference internal" href="#_4">快速排查顺序</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#ros">ROS 找不到功能包</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#mavros">MAVROS 未连接</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#_5">控制节点运行但飞机不跟踪</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#gazebo">Gazebo 中找不到模型</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#docker-gazebo">Docker 无法显示 Gazebo</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_6">获取帮助时建议提供</a>
     </li>
     </ul>
-                  </li>
+                </li>
               </ul>
       </div>
     </div>
@@ -83,15 +100,14 @@
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
       <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="..">swiftwing-simulation-tutorial</a>
+          <a href="..">SwiftWing 仿真平台使用手册</a>
         
       </nav>
       <div class="wy-nav-content">
         <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
     <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
-          <li class="breadcrumb-item">其他</li>
-      <li class="breadcrumb-item active">相关链接</li>
+      <li class="breadcrumb-item active">相关链接与排查</li>
     <li class="wy-breadcrumbs-aside">
     </li>
   </ul>
@@ -100,28 +116,61 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <h1 id="_1">相关链接</h1>
-<h3 id="px4">PX4</h3>
-<p>项目主页：https://github.com/PX4/PX4-Autopilot<br />
-官方文档：https://docs.px4.io/main/en/</p>
-<h3 id="mavros">MAVROS</h3>
-<p>官方文档：https://wiki.ros.org/mavros  </p>
-<h3 id="_2">菜鸟教程</h3>
-<p>官方首页：https://www.runoob.com/ <br />
-python教程：https://www.runoob.com/python/python-tutorial.html<br />
-git教程：https://www.runoob.com/git/git-tutorial.html<br />
-docker教程：https://www.runoob.com/docker/docker-tutorial.html</p>
+                <h1 id="_1">相关链接与排查<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h2 id="_2">项目资源<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://github.com/SwiftWing001/swiftwing-simulation">SwiftWing 仿真平台源码</a></li>
+<li><a href="https://swiftwing001.github.io/swiftwing-simulation-tutorial/">本使用手册</a></li>
+<li><a href="https://swiftwing001.github.io/SwiftWing-Official-Site/">SwiftWing 产品与开发文档中心</a></li>
+</ul>
+<h2 id="_3">上游文档<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://docs.px4.io/v1.15/en/">PX4 v1.15 用户指南</a></li>
+<li><a href="https://wiki.ros.org/noetic">ROS Noetic 文档</a></li>
+<li><a href="https://wiki.ros.org/mavros">MAVROS 文档</a></li>
+<li><a href="https://docs.qgroundcontrol.com/master/en/qgc-user-guide/">QGroundControl 用户指南</a></li>
+</ul>
+<h2 id="_4">快速排查顺序<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h3 id="ros">ROS 找不到功能包<a class="headerlink" href="#ros" title="Permanent link">&para;</a></h3>
+<pre><code class="language-bash">source /opt/ros/noetic/setup.bash
+source ~/swiftwing_ws/devel/setup.bash
+rospack profile
+rospack find uav_controller
+</code></pre>
+<h3 id="mavros">MAVROS 未连接<a class="headerlink" href="#mavros" title="Permanent link">&para;</a></h3>
+<pre><code class="language-bash">rostopic echo -n 1 /mavros/state
+</code></pre>
+<p>多机时把话题改为 <code>/uavN/mavros/state</code>。同时检查对应 launch 文件中的 <code>fcu_url</code>，确认 UDP 端口没有被其他实例占用。</p>
+<h3 id="_5">控制节点运行但飞机不跟踪<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<pre><code class="language-bash">rostopic hz /control_signal/vector
+rostopic echo -n 1 /mavros/local_position/pose
+</code></pre>
+<p>多机时加上 <code>/uavN</code> 前缀。检查控制话题是否持续发布、PX4 是否已解锁并进入预期模式，以及控制节点终端是否报告 Python 依赖或数值错误。</p>
+<h3 id="gazebo">Gazebo 中找不到模型<a class="headerlink" href="#gazebo" title="Permanent link">&para;</a></h3>
+<p>确认 PX4 版本为 v1.15.0，<code>ROS_PACKAGE_PATH</code> 包含 PX4 与 <code>sitl_gazebo-classic</code>，并确认 launch 文件使用的模型名称存在于当前 PX4 安装中。</p>
+<h3 id="docker-gazebo">Docker 无法显示 Gazebo<a class="headerlink" href="#docker-gazebo" title="Permanent link">&para;</a></h3>
+<p>确认宿主机已运行 <code>xhost +local:docker</code>，容器挂载了 <code>/tmp/.X11-unix</code>，并正确传入 <code>DISPLAY</code>。Wayland、远程桌面和独立显卡环境可能还需要额外配置。</p>
+<h2 id="_6">获取帮助时建议提供<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<ul>
+<li>操作系统、ROS、PX4 版本；</li>
+<li>使用的机型与完整启动命令；</li>
+<li>第一条报错及其前后日志；</li>
+<li><code>/mavros/state</code> 输出；</li>
+<li>单机或多机，以及对应 <code>uav_id</code>；</li>
+<li>是否使用 Docker、虚拟机或 WSL。</li>
+</ul>
               
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../7launch%E6%96%87%E4%BB%B6%E4%BD%BF%E7%94%A8/" class="btn btn-neutral float-left" title="launch文件使用"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../7launch%E6%96%87%E4%BB%B6%E4%BD%BF%E7%94%A8/" class="btn btn-neutral float-left" title="Launch 文件"><span class="icon icon-circle-arrow-left"></span> Previous</a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
     <!-- Copyright etc -->
+      <p>Copyright © 2026 深圳市牧空创新科技有限公司</p>
   </div>
 
   Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
