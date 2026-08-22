@@ -1,64 +1,73 @@
-# 使用docker部署仿真环境
-使用docker进行仿真环境的部署可以有效得与本机环境隔离，通常适用于不同环境变量下的多种仿真环境。
+# Docker 环境
 
-注意事项：新手小白不建议入门就开始使用docker，建议有一定的安装环境以及linux基础后，再考虑使用docker。建议初学者一定要自己从头安装一遍仿真环境，熟悉完整流程。
+仓库的 `docker/` 目录提供了基于 Ubuntu 20.04、ROS Noetic、PX4 v1.15.0 与 Gazebo Classic 的构建模板。Docker 可以隔离依赖，但图形显示、显卡权限和主机网络仍需按本机环境配置。
 
-## 1 网络代理
-docker中的网络代理可以参考此处[链接](https://neucrack.com/p/286)
+## 构建前检查
 
-## 2 dockerfile修改
-1.提供的dockerfile的第8 9行，需要自行修改代理：
-```shell
-ENV HTTPS_PROXY=http://127.0.0.1:your port 
-ENV HTTPS_PROXY=http://127.0.0.1:your port
-```
-2.默认下载PX4 1.15.0版本，如有需要，在dockerfile第64行可以指定PX4版本：
-```shell
-RUN git clone https://github.com/PX4/PX4-Autopilot.git -b v1.15.0 --recursive 
-```
-xx修改为你指定的版本
-```shell
-RUN git clone https://github.com/PX4/PX4-Autopilot.git -b v1.xx.0 --recursive 
+进入 Docker 目录：
+
+```bash
+cd ~/swiftwing_ws/src/docker
 ```
 
-## 3 docker build
-将docker_files文件夹放到，与提供的dockerfile文件同目录下：
+当前模板中有两项需要按实际环境确认：
 
-![](./pic/filepos.png)
+1. `dockfile-swiftwing` 中的代理地址只是示例。无需代理时删除对应 `ENV` 行；需要代理时填写容器可访问的代理地址。
+2. Dockerfile 使用 `COPY files/requirements.txt`，而仓库目录名为 `docker_files`。构建前将该行改为：
 
-在该目录下新建终端窗口，使用以下命令进行build。"--network=host"为共享主机网络，"-f dockfile-swiftwing"指定本地dockerfile文件，"-t swiftwing_simulation:latest"为镜像命名且添加tag
-```shell
-sudo docker build --network=host -f dockfile-swiftwing -t swiftwing_simulation:latest .
+```dockerfile
+COPY docker_files/requirements.txt ./PX4-Autopilot/Tools/setup/requirements.txt
 ```
 
-如果卡在第一步，无法拉取"px4io/px4-dev-simulation-focal:2024-05-18"镜像，建议在build之前先拉取镜:
-```shell
+## 构建镜像
+
+```bash
+sudo docker build --network=host \
+  -f dockfile-swiftwing \
+  -t swiftwing-simulation:latest .
+```
+
+如果基础镜像下载中断，可以先单独拉取：
+
+```bash
 sudo docker pull px4io/px4-dev-simulation-focal:2024-05-18
 ```
 
-## 4 docker run
-首先在主机终端执行以下命令，开启docker的x权限：
-```shell
+## 启动带图形界面的容器
+
+允许本机 X Server 接受本地 Docker 连接：
+
+```bash
 xhost +local:docker
 ```
 
-使用以下命令开启docker，可以进行图形化显示gazebo。
-```shell
-sudo docker run -it  --device=/dev/dri --group-add video --network=host --volume=/tmp/.X11-unix:/tmp/.X11-unix  --env="DISPLAY=$DISPLAY" swiftwing_simulation:latest /bin/bash
+启动容器并映射当前源码：
+
+```bash
+sudo docker run --rm -it \
+  --device=/dev/dri \
+  --group-add video \
+  --network=host \
+  --volume=/tmp/.X11-unix:/tmp/.X11-unix \
+  --volume=~/swiftwing_ws/src:/workspace/swiftwing/src \
+  --env="DISPLAY=$DISPLAY" \
+  swiftwing-simulation:latest /bin/bash
 ```
 
-如果使用了"--network=host"参数，docker中启动飞机后，宿主机打开qgc地面站，可以自动连接飞机；
+进入容器后编译工作空间：
 
-如果不使用"--network=host"参数，可以将px4的launch文件中的gcs_url从
-```shell
-<arg name="gcs_url" value=""/>
-```
-改为udp广播：
-```shell
-<arg name="gcs_url" value="udp-b://@"/>
+```bash
+cd /workspace/swiftwing
+catkin_make
+source devel/setup.bash
+cp src/px4_launch/*.launch /workspace/PX4-Autopilot/launch/
 ```
 
-如果不使用广播自动连接，可以在启动的rolaunch终端中新建一个mavlink链接，"192.168.x.xxx"为宿主机的ip地址：
-```shell
-pxh>  mavlink start -p -u 14556 -t 192.168.x.xxx-o 14550
-```
+随后可以按照[快速开始](3仿真demo快速上手.md)运行示例。
+
+## 网络与 QGroundControl
+
+使用 `--network=host` 时，宿主机上的 QGroundControl 通常可以接收 SITL 的 UDP 数据。如果不使用主机网络，需要自行映射相关 UDP 端口，并检查 launch 文件中的 `fcu_url` 与 GCS 连接配置。
+
+!!! note
+    Docker 模板负责安装基础仿真环境，不会把 SwiftWing 源码固化进镜像。上面的运行命令把宿主机源码挂载到容器中，便于编辑代码后直接重新编译。

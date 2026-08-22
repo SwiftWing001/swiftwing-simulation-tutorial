@@ -1,36 +1,57 @@
-# uav_controller功能包
+# `uav_controller` 功能包
 
-## 1 功能包简介
-uav_controller功能包提供单机基础控制功能，该功能包主要功能为创建一个无人机控制类的实例化，接收上层控制指令，发送控制指令至标准mavros控制话题。
+`uav_controller` 位于上层算法与 MAVROS 之间。它订阅统一格式的控制指令，完成起飞、模式切换及控制量转换，再向 PX4 发布设定值。
 
-## 2 文件说明
-- `vector_fw.py`和`vector_vtol.py`对应固定翼、垂起的单机控制节点；
-- `get_local_pose.py`为获取无人机在gazebo中的位置并发布，这样处理是为了解决多机编队的坐标系统一的问题；
-- `FW_class.py`和`VTOL_classs.py`为封装好的固定翼、垂起控制类，并在`vector_fw.py`和`vector_vtol.py`中被调用；
-- `myPID.py`提供了PID控制器类，可以直接倒入库并调用；
-- `useful_function`提供常用坐标系转换、姿态四元数转换等函数；
-- `spawn_uav.py`仅提供无人机状态数据获取。
+## 主要节点
 
+| 文件 | 对象 | 主要作用 |
+| --- | --- | --- |
+| `vector_fw.py` | 固定翼 | 自动起飞、切入 OFFBOARD，将速度向量转换为姿态与推力 |
+| `vector_vtol.py` | 垂起固定翼 | 垂直起飞、固定翼模式转换、速度或姿态控制 |
+| `rotor.py` | 多旋翼 | 自动起飞、切入 OFFBOARD、速度控制 |
+| `get_local_pose.py` | 单机/多机 | 从 Gazebo 读取真值位姿与速度，并发布统一坐标话题 |
 
+## 上层控制接口
 
-## 3 使用方法
-1.该功能包主要功能文件为`vector_fw.py`和`vector_vtol.py`。启动节点，使用：
-```shell
-rosrun uav_control vector_fw.py
-```
-或直接在`scripts`目录下
-```shell
-python vector_fw.py
-```
+### 速度向量
 
-2.启动节点后，`vector_fw.py`和`vector_vtol.py`会自动订阅相关的期望速度(或姿态)控制话题；
+- 话题：`/control_signal/vector`
+- 消息：`geometry_msgs/Vector3`
+- 内容：期望三维速度向量
 
-3.外部发送指令为姿态控制指令，会将期望姿态控制指令直接发布至`/mavros/setpoint_raw/attitude`话题进行姿态控制。
+多机时，话题前增加无人机命名空间，例如 `/uav2/control_signal/vector`。
 
-4.外部发送指令为速度控制指令，会将期望速度控制指令，输入偏航控制器+TECS控制器解算，解算后得到期望姿态和推力，发布至`/mavros/setpoint_raw/attitude`话题进行姿态控制。
+### 姿态指令
 
-## 4 其他
+- 话题：`/control_signal/att`
+- 消息：`std_msgs/Float64MultiArray`
+- 数组顺序：`[roll, pitch, yaw, force]`
 
-- 如有需要其他数据话题订阅、服务请求，可以在对应的`FW_class.py`和`VTOL_class.py`中添加；
-- 若需要添加额外的底层控制算法，建议在`FW_class.py`中的`VectorControlPlane`类，或`VTOL_class.py`中的`VectorControlVtol`类中添加；
-- 若需要添加其他MAVROS控制话题发布，建议在`MotionControl`函数中添加。
+角度在源码控制链中按弧度处理。`force` 是控制器使用的纵向控制输入，不应直接理解为实机推力百分比。
+
+## 状态与坐标数据
+
+封装类读取的主要 MAVROS 话题包括：
+
+- `/mavros/state`
+- `/mavros/local_position/pose`
+- `/mavros/local_position/velocity_local`
+- `/mavros/local_position/velocity_body`
+- `/mavros/global_position/global`
+- `/mavros/global_position/local`
+- `/mavros/imu/data`
+
+`get_local_pose.py` 从 `/gazebo/model_states` 读取真值，并在单机模式发布 `/vision_pose/pose` 和 `/vision_speed/speed`；多机模式发布到 `/uavN/vision_pose/pose` 与 `/uavN/vision_speed/speed`。
+
+## 二次开发入口
+
+- 调整固定翼控制律：`uav_controller/scripts/uav_model_lib/FW_class.py`
+- 调整垂起控制与转换流程：`uav_controller/scripts/uav_model_lib/VTOL_class.py`
+- 调整多旋翼控制：`uav_controller/scripts/uav_model_lib/Rotor_class.py`
+- 修改 PID：`myPID.py`
+- 坐标与姿态转换：`useful_function.py`
+
+开发新的上层算法时，通常不需要修改这些文件。优先参考 `single_demo/scripts/uav_lib/spawn_uav.py` 读取状态并发送统一控制指令。
+
+!!! warning
+    控制节点会主动尝试解锁、起飞和切换飞行模式。运行前应确认当前连接的是 SITL 仿真实例，避免误连实机飞控。

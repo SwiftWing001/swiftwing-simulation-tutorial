@@ -1,31 +1,63 @@
-# single_demo功能包
+# `single_demo` 功能包
 
-## 1 功能包简介
-- **single_demo功能包**主要提供了一些基础的单机控制演示案例；
-- 该功能包内的控制演示案例主要基于GVF导航向量场来计算期望速度矢量；  
-- 该功能包不直接向MAVROS话题发送控制指令，而是发布上层控制指令，对于新手入门较为友好。期望控制指令由uav_contrller功能包中的`vector_fw.py`和`vector_vtol.py`启动的节点所接收，并由其发布姿态控制指令至MAVROS话题。
+`single_demo` 是单机上层算法的主要示例目录。示例通过 GVF（Guidance Vector Field，导航向量场）计算期望运动方向，再把速度或姿态指令发送给 `uav_controller`。
 
+## 示例清单
 
-## 2 文件说明
-- `scripts`目录下的.py文件为五个单机跟踪控制演示；
-- `gvf_lib`目录下为对应的导航向量场库文件。
+| 脚本 | 轨迹 | 默认巡航速度/高度 |
+| --- | --- | --- |
+| `circle_track.py` | 平面圆 | 15 m/s，目标高度 50 m |
+| `inclinecircle_track.py` | 倾斜平面与圆柱面的交线 | 15 m/s，参数在脚本中定义 |
+| `lissajous_track.py` | 三维 Lissajous 曲线 | 15 m/s，参数在脚本中定义 |
+| `poly_track.py` | 三维多项式轨迹 | 15 m/s，控制点在脚本中定义 |
+| `spiraling_up.py` | 螺旋上升 | 15 m/s，高度随轨迹变化 |
 
-## 3 使用方法
-预先启动uav_controller功能包中的`vector_fw.py`节点文件。
-```shell
-rosrun uav_cntroller vector_fw.py
-```
-1.启动节点文件(以`circle_track.py`为例)
-```shell
-rosrun single_demo circle_track.py
-```
-或直接在`scripts`目录下
-```shell
-python circle_track.py
+## 启动方式
+
+每种轨迹均提供固定翼、垂起固定翼和多旋翼 launch 文件，命名规则为：
+
+```text
+<plane|vtol|rotor>_<trajectory>.launch
 ```
 
-2.启动节点后，`circle_track.py`会根据gvf库，计算**期望速度控制指令**，并发布至`/control_signal/vector`话题
+例如：
 
-3.若要使用att姿态控制，将`control_type = "vel"`改为`control_type = "att"`，`vector_sp`数据为`[roll, pitch, yaw, force]`。
+```bash
+roslaunch single_demo plane_lissajous_track.launch
+roslaunch single_demo vtol_spiraling_up.launch
+roslaunch single_demo rotor_poly_track.launch
+```
 
+运行这些命令前，需要先在另一个终端启动对应机型的 PX4 SITL。
 
+## 状态对象
+
+示例中的 `uav` 类位于 `single_demo/scripts/uav_lib/spawn_uav.py`。常用属性包括：
+
+| 属性 | 内容 |
+| --- | --- |
+| `local_pose` | MAVROS 本地位置 `[x, y, z]` |
+| `global_pose` | 经纬度与高度 |
+| `gazebo_pose` | Gazebo 真值位置 |
+| `local_vel` | 本地坐标系速度 |
+| `global_vel` | 全局/本地里程计速度 |
+| `body_vel` | 机体系速度 |
+| `orientation` | 四元数姿态 |
+| `state` | MAVROS 连接、解锁和飞行模式状态 |
+
+发送控制指令：
+
+```python
+uav_handle.control_send([vx, vy, vz], "vel")
+uav_handle.control_send([roll, pitch, yaw, force], "att")
+```
+
+## 新建自己的单机算法
+
+1. 复制最接近需求的示例脚本并修改节点名。
+2. 保留 `uav` 状态对象和 `control_send()` 接口。
+3. 在循环中读取状态、计算期望量，并以稳定频率持续发布。
+4. 在 `single_demo/launch/` 中复制对应机型的 launch 文件，替换脚本名称。
+5. 重新执行 `catkin_make`，再启动 PX4 SITL 和新示例。
+
+建议先从速度向量接口开始。只有在明确姿态定义、坐标系和纵向控制输入含义后，再直接发送姿态指令。
