@@ -1,4 +1,6 @@
-# `uav_controller` 功能包
+# 控制功能包速览
+
+本页用于快速识别 `uav_controller` 的节点与外部接口。需要理解控制公式和函数调用链时，请继续阅读[固定翼控制器](guide/controller-fw.md)、[垂起固定翼控制器](guide/controller-vtol.md)和[多旋翼控制器](guide/controller-rotor.md)。
 
 `uav_controller` 位于上层算法与 MAVROS 之间。它订阅统一格式的控制指令，完成起飞、模式切换及控制量转换，再向 PX4 发布设定值。
 
@@ -55,3 +57,5 @@
 
 !!! warning
     控制节点会主动尝试解锁、起飞和切换飞行模式。运行前应确认当前连接的是 SITL 仿真实例，避免误连实机飞控。
+
+全部类与函数签名见[API 参考总览](reference/index.md)。

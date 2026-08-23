@@ -1,4 +1,6 @@
-# `multi_demo` 功能包
+# 多机示例速览
+
+本页用于直接运行和修改现有 6 机示例。LQR、领航—跟随坐标变换和图拉普拉斯一致性项的推导见[多机路径跟踪与编队算法](guide/multi-uav.md)。
 
 `multi_demo` 提供两套 6 机编队示例，固定翼和垂起固定翼均有对应 launch 文件。每架无人机使用独立的 ROS 命名空间、PX4 实例和 MAVROS 连接。
 
@@ -62,3 +64,5 @@ rostopic hz /uav0/control_signal/att
 ```
 
 如果某架飞机没有动作，先检查其 `/uavN/mavros/state` 是否连接、对应控制话题是否持续发布，以及 Gazebo 模型名称是否与 `get_local_pose.py` 的 `uav_type` 一致。
+
+逐文件函数参考见[API 参考总览](reference/index.md)。

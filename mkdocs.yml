@@ -1,5 +1,5 @@
-site_name: SwiftWing 仿真平台使用手册
-site_description: SwiftWing 基于 ROS、PX4 SITL 与 Gazebo Classic 的无人机仿真平台使用手册
+site_name: SwiftWing 仿真平台开发手册
+site_description: SwiftWing 基于 ROS、PX4 SITL 与 Gazebo Classic 的无人机仿真平台使用与开发手册
 site_author: SwiftWing 团队
 site_url: https://swiftwing001.github.io/swiftwing-simulation-tutorial/
 copyright: Copyright © 2026 深圳市牧空创新科技有限公司
@@ -21,13 +21,53 @@ markdown_extensions:
 
 nav:
   - 首页: index.md
-  - 环境配置:
+  - 快速上手:
       - 本机环境配置: 1仿真平台环境配置.md
       - Docker 环境: 2使用Docker部署仿真环境.md
-  - 快速开始: 3仿真demo快速上手.md
-  - 功能包:
-      - uav_controller: 4uav_controller功能包.md
-      - single_demo: 5single_demo功能包.md
-      - multi_demo: 6multi_demo功能包.md
-  - Launch 文件: 7launch文件使用.md
-  - 相关链接与排查: 8相关链接.md
+      - 运行第一个 Demo: 3仿真demo快速上手.md
+      - 控制功能包速览: 4uav_controller功能包.md
+      - 单机示例速览: 5single_demo功能包.md
+      - 多机示例速览: 6multi_demo功能包.md
+      - Launch 文件: 7launch文件使用.md
+      - 相关链接与排查: 8相关链接.md
+  - 开发指南:
+      - 平台架构与运行链路: guide/architecture.md
+      - 坐标系、话题与服务: guide/coordinates-and-interfaces.md
+      - 固定翼控制器: guide/controller-fw.md
+      - 垂起固定翼控制器: guide/controller-vtol.md
+      - 多旋翼控制器: guide/controller-rotor.md
+      - 导航向量场（GVF）: guide/gvf.md
+      - 分段多项式轨迹: guide/polynomial-trajectory.md
+      - 多机路径跟踪与编队: guide/multi-uav.md
+      - 二次开发流程: guide/secondary-development.md
+      - 使用本地 Agent 开发: guide/local-agent-development.md
+      - 当前版本说明与边界: guide/version-notes.md
+  - API 参考:
+      - 总览: reference/index.md
+      - uav_controller:
+          - FW_class.py: reference/fw-class.md
+          - VTOL_class.py: reference/vtol-class.md
+          - Rotor_class.py: reference/rotor-class.md
+          - controller spawn_uav.py: reference/controller-spawn-uav.md
+          - myPID.py: reference/pid.md
+          - useful_function.py: reference/utilities.md
+          - vector_vtol.py: reference/vector-vtol-node.md
+          - get_local_pose.py: reference/ground-truth-node.md
+      - single_demo:
+          - single spawn_uav.py: reference/single-spawn-uav.md
+          - gvf_circle.py: reference/gvf-circle.md
+          - gvf_inclined_circle.py: reference/gvf-inclined-circle.md
+          - gvf_lissajous.py: reference/gvf-lissajous.md
+          - gvf_poly.py: reference/gvf-poly.md
+          - Polynomial.py: reference/polynomial.md
+          - PolynomialTraj.py: reference/polynomial-traj.md
+          - plottrajectory3d.py: reference/trajectory-plotter.md
+      - multi_demo:
+          - DesirePath.py: reference/desire-path.md
+          - PathFollow.py: reference/path-follow.md
+          - Follower.py: reference/follower.md
+          - ConsensusFollow.py: reference/consensus-follow.md
+          - FormationFun.py: reference/formation-functions.md
+          - leader_uav.py: reference/leader-node.md
+          - follower_uav.py: reference/follower-node.md
+          - consensus_uav.py: reference/consensus-node.md

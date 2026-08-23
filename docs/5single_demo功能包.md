@@ -1,4 +1,6 @@
-# `single_demo` 功能包
+# 单机示例速览
+
+本页用于快速选择单机示例并建立自己的算法节点。需要理解导航向量场和多项式轨迹原理时，请阅读[GVF 算法](guide/gvf.md)与[分段多项式轨迹](guide/polynomial-trajectory.md)。
 
 `single_demo` 是单机上层算法的主要示例目录。示例通过 GVF（Guidance Vector Field，导航向量场）计算期望运动方向，再把速度或姿态指令发送给 `uav_controller`。
 
@@ -61,3 +63,5 @@ uav_handle.control_send([roll, pitch, yaw, force], "att")
 5. 重新执行 `catkin_make`，再启动 PX4 SITL 和新示例。
 
 建议先从速度向量接口开始。只有在明确姿态定义、坐标系和纵向控制输入含义后，再直接发送姿态指令。
+
+更完整的开发步骤见[二次开发流程](guide/secondary-development.md)。
