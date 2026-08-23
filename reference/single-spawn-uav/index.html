@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="SwiftWing 团队" /><link rel="canonical" href="https://swiftwing001.github.io/swiftwing-simulation-tutorial/reference/single-spawn-uav/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>single spawn_uav.py - SwiftWing 仿真平台开发手册</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "single spawn_uav.py";
+        var mkdocs_page_input_path = "reference\\single-spawn-uav.md";
+        var mkdocs_page_url = "/swiftwing-simulation-tutorial/reference/single-spawn-uav/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> SwiftWing 仿真平台开发手册
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">首页</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">快速上手</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/">本机环境配置</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2%E4%BD%BF%E7%94%A8Docker%E9%83%A8%E7%BD%B2%E4%BB%BF%E7%9C%9F%E7%8E%AF%E5%A2%83/">Docker 环境</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3%E4%BB%BF%E7%9C%9Fdemo%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/">运行第一个 Demo</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4uav_controller%E5%8A%9F%E8%83%BD%E5%8C%85/">控制功能包速览</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../5single_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">单机示例速览</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6multi_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">多机示例速览</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7launch%E6%96%87%E4%BB%B6%E4%BD%BF%E7%94%A8/">Launch 文件</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8%E7%9B%B8%E5%85%B3%E9%93%BE%E6%8E%A5/">相关链接与排查</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">开发指南</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/architecture/">平台架构与运行链路</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/coordinates-and-interfaces/">坐标系、话题与服务</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/controller-fw/">固定翼控制器</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/controller-vtol/">垂起固定翼控制器</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/controller-rotor/">多旋翼控制器</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/gvf/">导航向量场（GVF）</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/polynomial-trajectory/">分段多项式轨迹</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/multi-uav/">多机路径跟踪与编队</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/secondary-development/">二次开发流程</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/local-agent-development/">使用本地 Agent 开发</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/version-notes/">当前版本说明与边界</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">API 参考</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">总览</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >uav_controller</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../fw-class/">FW_class.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../vtol-class/">VTOL_class.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../rotor-class/">Rotor_class.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../controller-spawn-uav/">controller spawn_uav.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../pid/">myPID.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../utilities/">useful_function.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../vector-vtol-node/">vector_vtol.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../ground-truth-node/">get_local_pose.py</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >single_demo</a>
+    <ul class="current">
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">single spawn_uav.py</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#uav__init__">uav.__init__</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#uavmavros_subscriber">uav.mavros_subscriber</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#uavmavros_publisher">uav.mavros_publisher</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#uavcontrol_send">uav.control_send</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#uavlocal_pose_cb">uav.local_pose_cb</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#uavglobal_pose_cb">uav.global_pose_cb</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#uavgazebo_pose_cb">uav.gazebo_pose_cb</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#uavlocal_vel_cb">uav.local_vel_cb</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#uavglobal_vel_cb">uav.global_vel_cb</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#uavbody_vel_cb">uav.body_vel_cb</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#uavacc_cb">uav.acc_cb</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#uavstate_cb">uav.state_cb</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../gvf-circle/">gvf_circle.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../gvf-inclined-circle/">gvf_inclined_circle.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../gvf-lissajous/">gvf_lissajous.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../gvf-poly/">gvf_poly.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../polynomial/">Polynomial.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../polynomial-traj/">PolynomialTraj.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../trajectory-plotter/">plottrajectory3d.py</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >multi_demo</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../desire-path/">DesirePath.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../path-follow/">PathFollow.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../follower/">Follower.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../consensus-follow/">ConsensusFollow.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../formation-functions/">FormationFun.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../leader-node/">leader_uav.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../follower-node/">follower_uav.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../consensus-node/">consensus_uav.py</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">SwiftWing 仿真平台开发手册</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">API 参考</li>
+          <li class="breadcrumb-item">single_demo</li>
+      <li class="breadcrumb-item active">single spawn_uav.py</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="single_demospawn_uavpy-api"><code>single_demo/spawn_uav.py</code> API 参考<a class="headerlink" href="#single_demospawn_uavpy-api" title="Permanent link">&para;</a></h1>
+<p>单机算法读取 MAVROS 与 Gazebo 状态、发送速度/姿态命令的主要开发接口。</p>
+<ul>
+<li>源码路径：<code>single_demo/scripts/uav_lib/spawn_uav.py</code></li>
+<li>本页函数/方法数：<strong>12</strong></li>
+<li>行号对应本文档生成时采用的源码版本；源码调整后应重新生成本页。</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">阅读方式</p>
+<p>本页用于快速检索签名与调用关系。核心控制和算法推导请先阅读“开发指南”中的对应章节。</p>
+</div>
+<h2 id="uav__init__"><code>uav.__init__</code><a class="headerlink" href="#uav__init__" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">__init__(self, type='uav', uav_amount=1, uav_index=0)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 14 行</li>
+<li><strong>类别</strong>：初始化</li>
+<li><strong>作用</strong>：初始化 <code>uav</code> 的参数、状态缓存以及所需的通信或算法对象。</li>
+<li><strong>主要调用</strong>：<code>State</code>, <code>self.mavros_publisher</code>, <code>self.mavros_subscriber</code>, <code>str</code></li>
+<li><strong>写入状态</strong>：<code>self.armed</code>, <code>self.avoid</code>, <code>self.body_acc</code>, <code>self.body_vel</code>, <code>self.gazebo_orientation</code>, <code>self.gazebo_pose</code>, <code>self.global_acc</code>, <code>self.global_pose</code>, <code>self.global_vel</code>, <code>self.index</code>, <code>self.local_pose</code>, <code>self.local_vel</code>, <code>self.orientation</code>, <code>self.state</code>, <code>self.topic_form</code>, <code>self.type</code></li>
+</ul>
+<h2 id="uavmavros_subscriber"><code>uav.mavros_subscriber</code><a class="headerlink" href="#uavmavros_subscriber" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">mavros_subscriber(self)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 37 行</li>
+<li><strong>类别</strong>：内部计算/辅助</li>
+<li><strong>作用</strong>：创建该对象所需的 MAVROS、真值和控制话题订阅者。</li>
+<li><strong>主要调用</strong>：<code>rospy.Subscriber</code></li>
+<li><strong>写入状态</strong>：<code>self.acc_sub</code>, <code>self.body_vel_sub</code>, <code>self.gazebo_pose_sub</code>, <code>self.global_pose_sub</code>, <code>self.global_vel_sub</code>, <code>self.local_pose_sub</code>, <code>self.local_vel_sub</code>, <code>self.uav_state_sub</code></li>
+</ul>
+<h2 id="uavmavros_publisher"><code>uav.mavros_publisher</code><a class="headerlink" href="#uavmavros_publisher" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">mavros_publisher(self)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 87 行</li>
+<li><strong>类别</strong>：内部计算/辅助</li>
+<li><strong>作用</strong>：创建 MAVROS 设定值或统一控制话题发布者。</li>
+<li><strong>主要调用</strong>：<code>rospy.Publisher</code></li>
+<li><strong>写入状态</strong>：<code>self.att_control_pub</code>, <code>self.vel_control_pub</code></li>
+</ul>
+<h2 id="uavcontrol_send"><code>uav.control_send</code><a class="headerlink" href="#uavcontrol_send" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">control_send(self, cmd, cmd_type)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 99 行</li>
+<li><strong>类别</strong>：控制接口</li>
+<li><strong>作用</strong>：把上层数组封装成速度 Vector3 或姿态 Float64MultiArray，并发布到统一控制话题。</li>
+<li><strong>主要调用</strong>：<code>Float64MultiArray</code>, <code>ValueError</code>, <code>Vector3</code>, <code>self.att_control_pub.publish</code>, <code>self.vel_control_pub.publish</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="uavlocal_pose_cb"><code>uav.local_pose_cb</code><a class="headerlink" href="#uavlocal_pose_cb" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">local_pose_cb(self, data)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 113 行</li>
+<li><strong>类别</strong>：ROS 回调</li>
+<li><strong>作用</strong>：读取位姿消息并更新位置与四元数姿态缓存。</li>
+<li><strong>主要调用</strong>：无显式函数调用</li>
+<li><strong>写入状态</strong>：<code>self.local_pose</code>, <code>self.orientation</code></li>
+</ul>
+<h2 id="uavglobal_pose_cb"><code>uav.global_pose_cb</code><a class="headerlink" href="#uavglobal_pose_cb" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">global_pose_cb(self, data)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 127 行</li>
+<li><strong>类别</strong>：ROS 回调</li>
+<li><strong>作用</strong>：读取 NavSatFix 消息并更新经纬度和高度缓存。</li>
+<li><strong>主要调用</strong>：无显式函数调用</li>
+<li><strong>写入状态</strong>：<code>self.global_pose</code></li>
+</ul>
+<h2 id="uavgazebo_pose_cb"><code>uav.gazebo_pose_cb</code><a class="headerlink" href="#uavgazebo_pose_cb" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">gazebo_pose_cb(self, data)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 135 行</li>
+<li><strong>类别</strong>：ROS 回调</li>
+<li><strong>作用</strong>：源码内部辅助函数；结合签名、状态写入和主要调用可定位其在调用链中的职责。</li>
+<li><strong>主要调用</strong>：无显式函数调用</li>
+<li><strong>写入状态</strong>：<code>self.gazebo_orientation</code>, <code>self.gazebo_pose</code></li>
+</ul>
+<h2 id="uavlocal_vel_cb"><code>uav.local_vel_cb</code><a class="headerlink" href="#uavlocal_vel_cb" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">local_vel_cb(self, data)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 144 行</li>
+<li><strong>类别</strong>：ROS 回调</li>
+<li><strong>作用</strong>：读取速度消息并更新对应坐标系下的速度缓存。</li>
+<li><strong>主要调用</strong>：无显式函数调用</li>
+<li><strong>写入状态</strong>：<code>self.local_vel</code></li>
+</ul>
+<h2 id="uavglobal_vel_cb"><code>uav.global_vel_cb</code><a class="headerlink" href="#uavglobal_vel_cb" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">global_vel_cb(self, data)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 152 行</li>
+<li><strong>类别</strong>：ROS 回调</li>
+<li><strong>作用</strong>：读取速度消息并更新对应坐标系下的速度缓存。</li>
+<li><strong>主要调用</strong>：无显式函数调用</li>
+<li><strong>写入状态</strong>：<code>self.global_vel</code></li>
+</ul>
+<h2 id="uavbody_vel_cb"><code>uav.body_vel_cb</code><a class="headerlink" href="#uavbody_vel_cb" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">body_vel_cb(self, data)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 160 行</li>
+<li><strong>类别</strong>：ROS 回调</li>
+<li><strong>作用</strong>：读取速度消息并更新对应坐标系下的速度缓存。</li>
+<li><strong>主要调用</strong>：无显式函数调用</li>
+<li><strong>写入状态</strong>：<code>self.body_vel</code></li>
+</ul>
+<h2 id="uavacc_cb"><code>uav.acc_cb</code><a class="headerlink" href="#uavacc_cb" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">acc_cb(self, data)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 168 行</li>
+<li><strong>类别</strong>：ROS 回调</li>
+<li><strong>作用</strong>：读取 IMU 加速度并根据姿态转换到全局坐标系，同时扣除重力项。</li>
+<li><strong>主要调用</strong>：<code>np.dot</code>, <code>quaternion_matrix</code></li>
+<li><strong>写入状态</strong>：<code>self.body_acc</code>, <code>self.global_acc</code></li>
+</ul>
+<h2 id="uavstate_cb"><code>uav.state_cb</code><a class="headerlink" href="#uavstate_cb" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">state_cb(self, data)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 182 行</li>
+<li><strong>类别</strong>：ROS 回调</li>
+<li><strong>作用</strong>：读取 MAVROS 状态消息并更新解锁或飞行模式状态。</li>
+<li><strong>主要调用</strong>：无显式函数调用</li>
+<li><strong>写入状态</strong>：<code>self.state</code></li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../ground-truth-node/" class="btn btn-neutral float-left" title="get_local_pose.py"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../gvf-circle/" class="btn btn-neutral float-right" title="gvf_circle.py">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>Copyright © 2026 深圳市牧空创新科技有限公司</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../ground-truth-node/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../gvf-circle/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

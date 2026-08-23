@@ -5,14 +5,14 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="SwiftWing 团队" /><link rel="canonical" href="https://swiftwing001.github.io/swiftwing-simulation-tutorial/5single_demo%E5%8A%9F%E8%83%BD%E5%8C%85/" />
       <link rel="shortcut icon" href="../img/favicon.ico" />
-    <title>single_demo - SwiftWing 仿真平台使用手册</title>
+    <title>单机示例速览 - SwiftWing 仿真平台开发手册</title>
     <link rel="stylesheet" href="../css/theme.css" />
     <link rel="stylesheet" href="../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
     
       <script>
         // Current page data
-        var mkdocs_page_name = "single_demo";
+        var mkdocs_page_name = "\u5355\u673a\u793a\u4f8b\u901f\u89c8";
         var mkdocs_page_input_path = "5single_demo\u529f\u80fd\u5305.md";
         var mkdocs_page_url = "/swiftwing-simulation-tutorial/5single_demo%E5%8A%9F%E8%83%BD%E5%8C%85/";
       </script>
@@ -30,7 +30,7 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
-          <a href=".." class="icon icon-home"> SwiftWing 仿真平台使用手册
+          <a href=".." class="icon icon-home"> SwiftWing 仿真平台开发手册
         </a><div role="search">
   <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
       <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
@@ -43,43 +43,124 @@
                 <li class="toctree-l1"><a class="reference internal" href="..">首页</a>
                 </li>
               </ul>
-              <p class="caption"><span class="caption-text">环境配置</span></p>
-              <ul>
+              <p class="caption"><span class="caption-text">快速上手</span></p>
+              <ul class="current">
                   <li class="toctree-l1"><a class="reference internal" href="../1%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/">本机环境配置</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../2%E4%BD%BF%E7%94%A8Docker%E9%83%A8%E7%BD%B2%E4%BB%BF%E7%9C%9F%E7%8E%AF%E5%A2%83/">Docker 环境</a>
                   </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../3%E4%BB%BF%E7%9C%9Fdemo%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/">快速开始</a>
-                </li>
-              </ul>
-              <p class="caption"><span class="caption-text">功能包</span></p>
-              <ul class="current">
-                  <li class="toctree-l1"><a class="reference internal" href="../4uav_controller%E5%8A%9F%E8%83%BD%E5%8C%85/">uav_controller</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../3%E4%BB%BF%E7%9C%9Fdemo%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/">运行第一个 Demo</a>
                   </li>
-                  <li class="toctree-l1 current"><a class="reference internal current" href="#">single_demo</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../4uav_controller%E5%8A%9F%E8%83%BD%E5%8C%85/">控制功能包速览</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">单机示例速览</a>
     <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#_1">示例清单</a>
+    <li class="toctree-l2"><a class="reference internal" href="#_2">示例清单</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#_2">启动方式</a>
+    <li class="toctree-l2"><a class="reference internal" href="#_3">启动方式</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#_3">状态对象</a>
+    <li class="toctree-l2"><a class="reference internal" href="#_4">状态对象</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#_4">新建自己的单机算法</a>
+    <li class="toctree-l2"><a class="reference internal" href="#_5">新建自己的单机算法</a>
     </li>
     </ul>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../6multi_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">multi_demo</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../6multi_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">多机示例速览</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../7launch%E6%96%87%E4%BB%B6%E4%BD%BF%E7%94%A8/">Launch 文件</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../8%E7%9B%B8%E5%85%B3%E9%93%BE%E6%8E%A5/">相关链接与排查</a>
                   </li>
               </ul>
+              <p class="caption"><span class="caption-text">开发指南</span></p>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../7launch%E6%96%87%E4%BB%B6%E4%BD%BF%E7%94%A8/">Launch 文件</a>
-                </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../guide/architecture/">平台架构与运行链路</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../guide/coordinates-and-interfaces/">坐标系、话题与服务</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../guide/controller-fw/">固定翼控制器</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../guide/controller-vtol/">垂起固定翼控制器</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../guide/controller-rotor/">多旋翼控制器</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../guide/gvf/">导航向量场（GVF）</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../guide/polynomial-trajectory/">分段多项式轨迹</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../guide/multi-uav/">多机路径跟踪与编队</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../guide/secondary-development/">二次开发流程</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../guide/local-agent-development/">使用本地 Agent 开发</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../guide/version-notes/">当前版本说明与边界</a>
+                  </li>
               </ul>
+              <p class="caption"><span class="caption-text">API 参考</span></p>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../8%E7%9B%B8%E5%85%B3%E9%93%BE%E6%8E%A5/">相关链接与排查</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../reference/">总览</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >uav_controller</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../reference/fw-class/">FW_class.py</a>
                 </li>
+                <li class="toctree-l2"><a class="reference internal" href="../reference/vtol-class/">VTOL_class.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../reference/rotor-class/">Rotor_class.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../reference/controller-spawn-uav/">controller spawn_uav.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../reference/pid/">myPID.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../reference/utilities/">useful_function.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../reference/vector-vtol-node/">vector_vtol.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../reference/ground-truth-node/">get_local_pose.py</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >single_demo</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../reference/single-spawn-uav/">single spawn_uav.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../reference/gvf-circle/">gvf_circle.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../reference/gvf-inclined-circle/">gvf_inclined_circle.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../reference/gvf-lissajous/">gvf_lissajous.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../reference/gvf-poly/">gvf_poly.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../reference/polynomial/">Polynomial.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../reference/polynomial-traj/">PolynomialTraj.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../reference/trajectory-plotter/">plottrajectory3d.py</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >multi_demo</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../reference/desire-path/">DesirePath.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../reference/path-follow/">PathFollow.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../reference/follower/">Follower.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../reference/consensus-follow/">ConsensusFollow.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../reference/formation-functions/">FormationFun.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../reference/leader-node/">leader_uav.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../reference/follower-node/">follower_uav.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../reference/consensus-node/">consensus_uav.py</a>
+                </li>
+    </ul>
+                  </li>
               </ul>
       </div>
     </div>
@@ -88,15 +169,15 @@
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
       <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="..">SwiftWing 仿真平台使用手册</a>
+          <a href="..">SwiftWing 仿真平台开发手册</a>
         
       </nav>
       <div class="wy-nav-content">
         <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
     <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
-          <li class="breadcrumb-item">功能包</li>
-      <li class="breadcrumb-item active">single_demo</li>
+          <li class="breadcrumb-item">快速上手</li>
+      <li class="breadcrumb-item active">单机示例速览</li>
     <li class="wy-breadcrumbs-aside">
     </li>
   </ul>
@@ -105,9 +186,10 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <h1 id="single_demo"><code>single_demo</code> 功能包<a class="headerlink" href="#single_demo" title="Permanent link">&para;</a></h1>
+                <h1 id="_1">单机示例速览<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<p>本页用于快速选择单机示例并建立自己的算法节点。需要理解导航向量场和多项式轨迹原理时，请阅读<a href="../guide/gvf/">GVF 算法</a>与<a href="../guide/polynomial-trajectory/">分段多项式轨迹</a>。</p>
 <p><code>single_demo</code> 是单机上层算法的主要示例目录。示例通过 GVF（Guidance Vector Field，导航向量场）计算期望运动方向，再把速度或姿态指令发送给 <code>uav_controller</code>。</p>
-<h2 id="_1">示例清单<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h2 id="_2">示例清单<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -144,7 +226,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_2">启动方式<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_3">启动方式<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p>每种轨迹均提供固定翼、垂起固定翼和多旋翼 launch 文件，命名规则为：</p>
 <pre><code class="language-text">&lt;plane|vtol|rotor&gt;_&lt;trajectory&gt;.launch
 </code></pre>
@@ -154,7 +236,7 @@ roslaunch single_demo vtol_spiraling_up.launch
 roslaunch single_demo rotor_poly_track.launch
 </code></pre>
 <p>运行这些命令前，需要先在另一个终端启动对应机型的 PX4 SITL。</p>
-<h2 id="_3">状态对象<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_4">状态对象<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <p>示例中的 <code>uav</code> 类位于 <code>single_demo/scripts/uav_lib/spawn_uav.py</code>。常用属性包括：</p>
 <table>
 <thead>
@@ -202,7 +284,7 @@ roslaunch single_demo rotor_poly_track.launch
 <pre><code class="language-python">uav_handle.control_send([vx, vy, vz], &quot;vel&quot;)
 uav_handle.control_send([roll, pitch, yaw, force], &quot;att&quot;)
 </code></pre>
-<h2 id="_4">新建自己的单机算法<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h2 id="_5">新建自己的单机算法<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <ol>
 <li>复制最接近需求的示例脚本并修改节点名。</li>
 <li>保留 <code>uav</code> 状态对象和 <code>control_send()</code> 接口。</li>
@@ -211,12 +293,13 @@ uav_handle.control_send([roll, pitch, yaw, force], &quot;att&quot;)
 <li>重新执行 <code>catkin_make</code>，再启动 PX4 SITL 和新示例。</li>
 </ol>
 <p>建议先从速度向量接口开始。只有在明确姿态定义、坐标系和纵向控制输入含义后，再直接发送姿态指令。</p>
+<p>更完整的开发步骤见<a href="../guide/secondary-development/">二次开发流程</a>。</p>
               
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../4uav_controller%E5%8A%9F%E8%83%BD%E5%8C%85/" class="btn btn-neutral float-left" title="uav_controller"><span class="icon icon-circle-arrow-left"></span> Previous</a>
-        <a href="../6multi_demo%E5%8A%9F%E8%83%BD%E5%8C%85/" class="btn btn-neutral float-right" title="multi_demo">Next <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="../4uav_controller%E5%8A%9F%E8%83%BD%E5%8C%85/" class="btn btn-neutral float-left" title="控制功能包速览"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../6multi_demo%E5%8A%9F%E8%83%BD%E5%8C%85/" class="btn btn-neutral float-right" title="多机示例速览">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>

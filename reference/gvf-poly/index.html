@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="SwiftWing 团队" /><link rel="canonical" href="https://swiftwing001.github.io/swiftwing-simulation-tutorial/reference/gvf-poly/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>gvf_poly.py - SwiftWing 仿真平台开发手册</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "gvf_poly.py";
+        var mkdocs_page_input_path = "reference\\gvf-poly.md";
+        var mkdocs_page_url = "/swiftwing-simulation-tutorial/reference/gvf-poly/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> SwiftWing 仿真平台开发手册
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">首页</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">快速上手</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/">本机环境配置</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2%E4%BD%BF%E7%94%A8Docker%E9%83%A8%E7%BD%B2%E4%BB%BF%E7%9C%9F%E7%8E%AF%E5%A2%83/">Docker 环境</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3%E4%BB%BF%E7%9C%9Fdemo%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/">运行第一个 Demo</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4uav_controller%E5%8A%9F%E8%83%BD%E5%8C%85/">控制功能包速览</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../5single_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">单机示例速览</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6multi_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">多机示例速览</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7launch%E6%96%87%E4%BB%B6%E4%BD%BF%E7%94%A8/">Launch 文件</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8%E7%9B%B8%E5%85%B3%E9%93%BE%E6%8E%A5/">相关链接与排查</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">开发指南</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/architecture/">平台架构与运行链路</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/coordinates-and-interfaces/">坐标系、话题与服务</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/controller-fw/">固定翼控制器</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/controller-vtol/">垂起固定翼控制器</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/controller-rotor/">多旋翼控制器</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/gvf/">导航向量场（GVF）</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/polynomial-trajectory/">分段多项式轨迹</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/multi-uav/">多机路径跟踪与编队</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/secondary-development/">二次开发流程</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/local-agent-development/">使用本地 Agent 开发</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/version-notes/">当前版本说明与边界</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">API 参考</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">总览</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >uav_controller</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../fw-class/">FW_class.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../vtol-class/">VTOL_class.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../rotor-class/">Rotor_class.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../controller-spawn-uav/">controller spawn_uav.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../pid/">myPID.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../utilities/">useful_function.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../vector-vtol-node/">vector_vtol.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../ground-truth-node/">get_local_pose.py</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >single_demo</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../single-spawn-uav/">single spawn_uav.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../gvf-circle/">gvf_circle.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../gvf-inclined-circle/">gvf_inclined_circle.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../gvf-lissajous/">gvf_lissajous.py</a>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">gvf_poly.py</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#gvf__init__">GVF.__init__</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#gvfgeterror">GVF.GetError</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#gvfgetconvergevec">GVF.GetConvergeVec</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#gvfgettransvec">GVF.GetTransVec</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#gvfgetvec">GVF.GetVec</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#gvfgetvecfield">GVF.GetVecField</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#gvfheslencal">GVF.HesLenCal</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#gvfadjustfun">GVF.AdjustFun</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#circlegvf__init__">circleGVF.__init__</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#circlegvfgetphi">circleGVF.GetPhi</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#circlegvfgetjacobin">circleGVF.GetJacobin</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#circlegvfgetconvergevec">circleGVF.GetConvergeVec</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#circlegvfgettransvec">circleGVF.GetTransVec</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#circlegvfgetvec">circleGVF.GetVec</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../polynomial/">Polynomial.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../polynomial-traj/">PolynomialTraj.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../trajectory-plotter/">plottrajectory3d.py</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >multi_demo</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../desire-path/">DesirePath.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../path-follow/">PathFollow.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../follower/">Follower.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../consensus-follow/">ConsensusFollow.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../formation-functions/">FormationFun.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../leader-node/">leader_uav.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../follower-node/">follower_uav.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../consensus-node/">consensus_uav.py</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">SwiftWing 仿真平台开发手册</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">API 参考</li>
+          <li class="breadcrumb-item">single_demo</li>
+      <li class="breadcrumb-item active">gvf_poly.py</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="gvf_polypy-api"><code>gvf_poly.py</code> API 参考<a class="headerlink" href="#gvf_polypy-api" title="Permanent link">&para;</a></h1>
+<p>多项式参数轨迹的高维 GVF、混合收敛矩阵与圆轨迹兼容实现。</p>
+<ul>
+<li>源码路径：<code>single_demo/scripts/gvf_lib/gvf_poly.py</code></li>
+<li>本页函数/方法数：<strong>14</strong></li>
+<li>行号对应本文档生成时采用的源码版本；源码调整后应重新生成本页。</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">阅读方式</p>
+<p>本页用于快速检索签名与调用关系。核心控制和算法推导请先阅读“开发指南”中的对应章节。</p>
+</div>
+<h2 id="gvf__init__"><code>GVF.__init__</code><a class="headerlink" href="#gvf__init__" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">__init__(self, path, ori=0, k=1, mc_flag=0)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 18 行</li>
+<li><strong>类别</strong>：初始化</li>
+<li><strong>作用</strong>：初始化 <code>GVF</code> 的参数、状态缓存以及所需的通信或算法对象。</li>
+<li><strong>主要调用</strong>：<code>np.eye</code></li>
+<li><strong>写入状态</strong>：<code>self.dimension</code>, <code>self.k</code>, <code>self.m</code>, <code>self.mc_flag</code>, <code>self.ori</code>, <code>self.path</code></li>
+</ul>
+<h2 id="gvfgeterror"><code>GVF.GetError</code><a class="headerlink" href="#gvfgeterror" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">GetError(self, pos, t)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 30 行</li>
+<li><strong>类别</strong>：算法查询/计算</li>
+<li><strong>作用</strong>：计算并返回名称所指的轨迹、误差或几何量。具体定义见本页所属模块说明。</li>
+<li><strong>主要调用</strong>：<code>np.sum</code>, <code>self.path.GetPhi</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="gvfgetconvergevec"><code>GVF.GetConvergeVec</code><a class="headerlink" href="#gvfgetconvergevec" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">GetConvergeVec(self, pos, t)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 36 行</li>
+<li><strong>类别</strong>：算法查询/计算</li>
+<li><strong>作用</strong>：根据误差梯度（可结合 Hessian 调整）计算指向目标流形的收敛向量。</li>
+<li><strong>主要调用</strong>：<code>np.array</code>, <code>np.eye</code>, <code>np.linalg.eigvals</code>, <code>np.linalg.inv</code>, <code>np.squeeze</code>, <code>self.AdjustFun</code>, <code>self.path.GetEHessian</code>, <code>self.path.GetEJacobian</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="gvfgettransvec"><code>GVF.GetTransVec</code><a class="headerlink" href="#gvfgettransvec" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">GetTransVec(self, pos, t)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 63 行</li>
+<li><strong>类别</strong>：算法查询/计算</li>
+<li><strong>作用</strong>：根据约束函数雅可比的楔积/叉积计算沿目标流形的传输向量。</li>
+<li><strong>主要调用</strong>：<code>np.append</code>, <code>np.linalg.det</code>, <code>np.zeros</code>, <code>range</code>, <code>self.path.GetPhiJacobian</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="gvfgetvec"><code>GVF.GetVec</code><a class="headerlink" href="#gvfgetvec" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">GetVec(self, pos, t)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 82 行</li>
+<li><strong>类别</strong>：算法查询/计算</li>
+<li><strong>作用</strong>：组合传输项与收敛项并归一化，输出含路径参数速度的 GVF 向量。</li>
+<li><strong>主要调用</strong>：<code>np.linalg.norm</code>, <code>self.GetConvergeVec</code>, <code>self.GetTransVec</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="gvfgetvecfield"><code>GVF.GetVecField</code><a class="headerlink" href="#gvfgetvecfield" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">GetVecField(self, t)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 91 行</li>
+<li><strong>类别</strong>：算法查询/计算</li>
+<li><strong>作用</strong>：计算并返回名称所指的轨迹、误差或几何量。具体定义见本页所属模块说明。</li>
+<li><strong>主要调用</strong>：<code>len</code>, <code>np.append</code>, <code>np.linspace</code>, <code>np.meshgrid</code>, <code>np.zeros</code>, <code>range</code>, <code>self.GetVec</code>, <code>self.path.GetDesireP</code>, <code>x.flatten</code>, <code>y.flatten</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="gvfheslencal"><code>GVF.HesLenCal</code><a class="headerlink" href="#gvfheslencal" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">HesLenCal(hes_matrix, eta, method=2)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 114 行</li>
+<li><strong>类别</strong>：内部计算/辅助</li>
+<li><strong>作用</strong>：按选择的方法计算 Hessian 修正后的目标谱长度。</li>
+<li><strong>主要调用</strong>：<code>np.linalg.eigvals</code>, <code>np.linalg.norm</code>, <code>np.log</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="gvfadjustfun"><code>GVF.AdjustFun</code><a class="headerlink" href="#gvfadjustfun" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">AdjustFun(eigvals)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 131 行</li>
+<li><strong>类别</strong>：内部计算/辅助</li>
+<li><strong>作用</strong>：根据最小特征值计算使矩阵保持正定裕量所需的对角修正量。</li>
+<li><strong>主要调用</strong>：<code>float</code>, <code>np.min</code>, <code>np.prod</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="circlegvf__init__"><code>circleGVF.__init__</code><a class="headerlink" href="#circlegvf__init__" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">__init__(self, r, center=[0.0, 0.0, 0.0], ori=0, k=1.0)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 147 行</li>
+<li><strong>类别</strong>：初始化</li>
+<li><strong>作用</strong>：初始化 <code>circleGVF</code> 的参数、状态缓存以及所需的通信或算法对象。</li>
+<li><strong>主要调用</strong>：<code>float</code>, <code>np.array</code>, <code>np.squeeze</code></li>
+<li><strong>写入状态</strong>：<code>self.center</code>, <code>self.k</code>, <code>self.ori</code>, <code>self.r</code></li>
+</ul>
+<h2 id="circlegvfgetphi"><code>circleGVF.GetPhi</code><a class="headerlink" href="#circlegvfgetphi" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">GetPhi(self, pos)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 153 行</li>
+<li><strong>类别</strong>：算法查询/计算</li>
+<li><strong>作用</strong>：计算当前位置相对隐式曲面或参数轨迹的约束误差。</li>
+<li><strong>主要调用</strong>：<code>np.array</code>, <code>np.linalg.norm</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="circlegvfgetjacobin"><code>circleGVF.GetJacobin</code><a class="headerlink" href="#circlegvfgetjacobin" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">GetJacobin(self, pos)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 160 行</li>
+<li><strong>类别</strong>：算法查询/计算</li>
+<li><strong>作用</strong>：计算隐式曲面约束对空间位置的雅可比向量。</li>
+<li><strong>主要调用</strong>：<code>np.array</code>, <code>np.linalg.norm</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="circlegvfgetconvergevec"><code>circleGVF.GetConvergeVec</code><a class="headerlink" href="#circlegvfgetconvergevec" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">GetConvergeVec(self, pos)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 168 行</li>
+<li><strong>类别</strong>：算法查询/计算</li>
+<li><strong>作用</strong>：根据误差梯度（可结合 Hessian 调整）计算指向目标流形的收敛向量。</li>
+<li><strong>主要调用</strong>：<code>self.GetJacobin</code>, <code>self.GetPhi</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="circlegvfgettransvec"><code>circleGVF.GetTransVec</code><a class="headerlink" href="#circlegvfgettransvec" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">GetTransVec(self, pos)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 175 行</li>
+<li><strong>类别</strong>：算法查询/计算</li>
+<li><strong>作用</strong>：根据约束函数雅可比的楔积/叉积计算沿目标流形的传输向量。</li>
+<li><strong>主要调用</strong>：<code>np.cross</code>, <code>self.GetJacobin</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="circlegvfgetvec"><code>circleGVF.GetVec</code><a class="headerlink" href="#circlegvfgetvec" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">GetVec(self, pos)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 182 行</li>
+<li><strong>类别</strong>：算法查询/计算</li>
+<li><strong>作用</strong>：组合传输项与收敛项并归一化，输出含路径参数速度的 GVF 向量。</li>
+<li><strong>主要调用</strong>：<code>np.linalg.norm</code>, <code>self.GetConvergeVec</code>, <code>self.GetTransVec</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../gvf-lissajous/" class="btn btn-neutral float-left" title="gvf_lissajous.py"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../polynomial/" class="btn btn-neutral float-right" title="Polynomial.py">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>Copyright © 2026 深圳市牧空创新科技有限公司</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../gvf-lissajous/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../polynomial/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

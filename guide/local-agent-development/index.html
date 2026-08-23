@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="SwiftWing 团队" /><link rel="canonical" href="https://swiftwing001.github.io/swiftwing-simulation-tutorial/guide/local-agent-development/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>使用本地 Agent 开发 - SwiftWing 仿真平台开发手册</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u4f7f\u7528\u672c\u5730 Agent \u5f00\u53d1";
+        var mkdocs_page_input_path = "guide\\local-agent-development.md";
+        var mkdocs_page_url = "/swiftwing-simulation-tutorial/guide/local-agent-development/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> SwiftWing 仿真平台开发手册
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">首页</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">快速上手</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/">本机环境配置</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2%E4%BD%BF%E7%94%A8Docker%E9%83%A8%E7%BD%B2%E4%BB%BF%E7%9C%9F%E7%8E%AF%E5%A2%83/">Docker 环境</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3%E4%BB%BF%E7%9C%9Fdemo%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/">运行第一个 Demo</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4uav_controller%E5%8A%9F%E8%83%BD%E5%8C%85/">控制功能包速览</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../5single_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">单机示例速览</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6multi_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">多机示例速览</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7launch%E6%96%87%E4%BB%B6%E4%BD%BF%E7%94%A8/">Launch 文件</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8%E7%9B%B8%E5%85%B3%E9%93%BE%E6%8E%A5/">相关链接与排查</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">开发指南</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../architecture/">平台架构与运行链路</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../coordinates-and-interfaces/">坐标系、话题与服务</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../controller-fw/">固定翼控制器</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../controller-vtol/">垂起固定翼控制器</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../controller-rotor/">多旋翼控制器</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../gvf/">导航向量场（GVF）</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../polynomial-trajectory/">分段多项式轨迹</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../multi-uav/">多机路径跟踪与编队</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../secondary-development/">二次开发流程</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">使用本地 Agent 开发</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#_1">开始之前</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_2">通用任务提示词</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_3">理解源码，不修改代码</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_4">诊断仿真问题</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_5">新增单机轨迹示例</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_6">修改固定翼或垂起控制算法</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_7">修改或扩展多机编队</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#agent_1">让 Agent 同步更新手册</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_8">验证等级</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_9">用户验收清单</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#_10">修改范围</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#_11">技术内容</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#_12">验证证据</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_13">推荐的完成报告格式</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../version-notes/">当前版本说明与边界</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">API 参考</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../reference/">总览</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >uav_controller</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/fw-class/">FW_class.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/vtol-class/">VTOL_class.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/rotor-class/">Rotor_class.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/controller-spawn-uav/">controller spawn_uav.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/pid/">myPID.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/utilities/">useful_function.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/vector-vtol-node/">vector_vtol.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/ground-truth-node/">get_local_pose.py</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >single_demo</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/single-spawn-uav/">single spawn_uav.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/gvf-circle/">gvf_circle.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/gvf-inclined-circle/">gvf_inclined_circle.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/gvf-lissajous/">gvf_lissajous.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/gvf-poly/">gvf_poly.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/polynomial/">Polynomial.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/polynomial-traj/">PolynomialTraj.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/trajectory-plotter/">plottrajectory3d.py</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >multi_demo</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/desire-path/">DesirePath.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/path-follow/">PathFollow.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/follower/">Follower.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/consensus-follow/">ConsensusFollow.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/formation-functions/">FormationFun.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/leader-node/">leader_uav.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/follower-node/">follower_uav.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/consensus-node/">consensus_uav.py</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">SwiftWing 仿真平台开发手册</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">开发指南</li>
+      <li class="breadcrumb-item active">使用本地 Agent 开发</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="agent">使用本地 Agent 开发<a class="headerlink" href="#agent" title="Permanent link">&para;</a></h1>
+<p>本地 AI Agent 可以帮助阅读源码、梳理调用链、诊断仿真问题、编写算法示例和维护文档。为了让结果可复查，建议每次任务都明确范围、约束和验收条件，并要求 Agent 区分“代码推断”“静态检查”和“实际仿真验证”。</p>
+<p>本页提供可以直接复制的任务提示词。把其中的方括号内容替换为自己的任务即可。</p>
+<h2 id="_1">开始之前<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>建议让 Agent 同时访问：</p>
+<ul>
+<li>SwiftWing 仿真源码；</li>
+<li>与任务相关的本手册页面；</li>
+<li>当前使用的 launch、配置和实验日志；</li>
+<li>如果源码根目录存在 <code>AGENTS.md</code>，先完整阅读该文件。</li>
+</ul>
+<p>首次提问时至少说明：</p>
+<table>
+<thead>
+<tr>
+<th>信息</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务类型</td>
+<td>理解、诊断、修改或新增功能</td>
+</tr>
+<tr>
+<td>目标机型</td>
+<td>固定翼、垂起固定翼或多旋翼</td>
+</tr>
+<tr>
+<td>运行规模</td>
+<td>单机或多机，具体数量</td>
+</tr>
+<tr>
+<td>允许修改范围</td>
+<td>只读、指定文件、指定功能包</td>
+</tr>
+<tr>
+<td>验证要求</td>
+<td>静态检查、构建、单机或多机仿真</td>
+</tr>
+<tr>
+<td>Git 要求</td>
+<td>是否允许提交、推送或部署</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">默认安全边界</p>
+<p>本手册中的 Agent 提示词只面向 PX4 SITL。除非已经建立独立的实机流程，否则应明确要求 Agent 不连接、不解锁、不控制真实飞控。</p>
+</div>
+<h2 id="_2">通用任务提示词<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>下面的模板适合大多数开发任务：</p>
+<pre><code class="language-text">请先阅读 SwiftWing 仿真项目中与任务相关的源码、launch 文件和开发手册，
+不要只根据函数名或通用 PX4/ROS 知识推测当前实现。
+
+任务：
+[描述需要理解、诊断或修改的内容]
+
+目标环境：
+- 机型：[固定翼 / 垂起固定翼 / 多旋翼]
+- 规模：[单机 / N 机]
+- 环境：Ubuntu 20.04、ROS Noetic、PX4 v1.15.0、Gazebo Classic
+
+允许范围：
+- 可以读取：[目录或文件]
+- 可以修改：[目录或文件；如果只分析，写“禁止修改”]
+- 不要修改无关文件
+- 不连接或操作真实飞控
+- 不提交、不推送，除非我另行确认
+
+开始修改前：
+1. 检查 Git 状态和当前源码版本；
+2. 列出相关节点、类、函数、话题、服务和 launch；
+3. 说明准备修改的文件及理由；
+4. 如果存在多种实现方式，先给出方案和取舍。
+
+验收要求：
+- 说明完整调用链；
+- 标明坐标系、单位、数组形状和控制频率；
+- 检查零速度、零模长、NaN、限幅和异常时间步；
+- 完成约定的检查或仿真；
+- 区分已验证内容和未验证内容；
+- 更新受影响的使用文档；
+- 最后列出修改文件和验证结果。
+</code></pre>
+<h2 id="_3">理解源码，不修改代码<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>适合第一次阅读控制器或算法：</p>
+<pre><code class="language-text">请只分析，不修改任何文件。
+
+请从 [入口节点或函数] 开始，梳理到 PX4/MAVROS 输出的完整调用链。
+对每一步说明：
+1. 源码文件和函数；
+2. 输入、输出及对象状态变化；
+3. ROS 话题、消息或服务；
+4. 坐标系、单位和更新频率；
+5. 使用的算法公式；
+6. 限幅、状态机和数值边界；
+7. 哪些结论来自源码，哪些属于推断。
+
+最后给出一条从上层指令到飞控设定值的数据流摘要。
+</code></pre>
+<p>推荐结合阅读：<a href="../architecture/">平台架构</a>、<a href="../coordinates-and-interfaces/">坐标系与接口</a>以及<a href="../../reference/">API 参考</a>。</p>
+<h2 id="_4">诊断仿真问题<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>当仿真无法启动、无法进入 OFFBOARD 或飞机不跟踪轨迹时使用：</p>
+<pre><code class="language-text">请诊断以下 SwiftWing 仿真问题，当前阶段只定位原因，不修改代码：
+
+现象：
+[描述看到的现象]
+
+启动命令：
+[按终端顺序粘贴完整命令]
+
+第一条报错及其上下文：
+[粘贴日志]
+
+环境：
+[ROS、PX4、Ubuntu、Docker/原生环境、单机/多机]
+
+请按以下顺序检查：
+1. 环境变量和 ROS 功能包；
+2. PX4、Gazebo 与 MAVROS 是否启动；
+3. /mavros/state 的 connected、armed 和 mode；
+4. 控制话题是否持续发布；
+5. uav_id、uav_amount、命名空间、模型名和 UDP 端口；
+6. Python 依赖和第一处异常；
+7. 数值错误或状态机未满足。
+
+输出最可能的根因、支持证据、验证命令和修复建议。
+没有实际验证的结论请明确标记为“待验证”。
+</code></pre>
+<h2 id="_5">新增单机轨迹示例<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<pre><code class="language-text">请为 SwiftWing 仿真平台新增一个 [轨迹名称] 单机示例。
+
+要求：
+- 参考 single_demo/scripts 中最接近的现有示例；
+- 使用 single_demo/scripts/uav_lib/spawn_uav.py 读取状态；
+- 优先通过 control_send(command, &quot;vel&quot;) 发送三维期望速度；
+- 支持 [固定翼 / 垂起固定翼 / 多旋翼]；
+- 增加对应 launch 文件；
+- 保持现有话题和节点命名兼容；
+- 对所有向量归一化、反三角函数和时间步增加边界检查；
+- 把速度、高度、轨迹尺度和增益集中写在脚本开头并加注释。
+
+开始编码前，先给出：
+1. 轨迹数学定义；
+2. 导航或跟踪算法；
+3. 预计修改文件；
+4. 验证方案。
+
+完成后进行 Python 静态检查和 Catkin 构建；
+具备环境时再运行单机 SITL，并更新快速上手、算法说明和 API 文档。
+不要提交或推送。
+</code></pre>
+<h2 id="_6">修改固定翼或垂起控制算法<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p>控制器修改风险较高，建议要求 Agent 先给方案：</p>
+<pre><code class="language-text">请分析并改进 [FW_class.py / VTOL_class.py] 中的 [函数名]。
+
+目标：
+[描述期望改善的行为]
+
+开始修改前必须：
+1. 找到所有调用位置和最终 MAVROS 输出；
+2. 写出当前实际执行的公式，而不是只解释函数名称；
+3. 指出源码中计算后被覆盖或未参与输出的变量；
+4. 检查零速度、除零、acos/asin 输入、NaN 和 dt；
+5. 给出最小修改方案、参数变化和兼容性影响；
+6. 等我确认方案后再改代码。
+
+修改时保留原 ROS 话题、服务和公共函数签名，除非我明确批准接口变化。
+保留滚转、俯仰、速度、加速度和纵向控制量限幅。
+
+验收至少包括：
+- Python 静态检查；
+- 直线、定常转弯和爬升三个工况的输入输出检查；
+- 具备环境时进行单机 SITL；
+- 对比修改前后的关键参数和行为；
+- 更新对应控制器手册。
+</code></pre>
+<h2 id="_7">修改或扩展多机编队<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<pre><code class="language-text">请把当前 SwiftWing [领航—跟随 / 一致性] 示例扩展到 [N] 架无人机，
+或把编队改为 [队形描述]。
+
+请先检查并列出：
+- PX4 实例和实例 ID；
+- Gazebo 模型名称；
+- MAVROS UDP 端口；
+- /uavN 命名空间；
+- uav_id 与 uav_amount；
+- 编队偏移矩阵；
+- 图拉普拉斯矩阵及其连通性；
+- 算法 launch 与 px4_launch 的对应关系。
+
+不能只修改 Python 中的成员数量。
+
+开始修改前给出文件清单、端口/编号映射表、通信拓扑和资源预估。
+完成后先做配置一致性检查，再根据计算机资源决定是否启动多机仿真。
+</code></pre>
+<h2 id="agent_1">让 Agent 同步更新手册<a class="headerlink" href="#agent_1" title="Permanent link">&para;</a></h2>
+<pre><code class="language-text">请根据本次源码修改更新 SwiftWing 仿真开发手册。
+
+要求：
+- 面向平台用户和开发者，不写成内部审阅记录；
+- 保留已有页面地址和导航兼容性；
+- 只描述当前源码实际提供的功能；
+- 未运行验证的行为明确写为“未验证”或“使用前需确认”；
+- 如果函数、类或签名发生变化，重新生成 API 参考；
+- 检查所有内部链接并执行 MkDocs 严格构建；
+- 检查桌面和移动端的代码块、表格和导航。
+
+最后报告修改页面、构建结果和仍需人工确认的内容。
+</code></pre>
+<h2 id="_8">验证等级<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p>Agent 报告“已验证”时，应说明具体达到哪一级：</p>
+<table>
+<thead>
+<tr>
+<th>等级</th>
+<th>含义</th>
+<th>可以证明什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L0 源码核对</td>
+<td>阅读定义、调用和配置</td>
+<td>解释与当前代码一致</td>
+</tr>
+<tr>
+<td>L1 静态检查</td>
+<td>Python 语法、配置和链接检查</td>
+<td>文件可解析，明显错误已排除</td>
+</tr>
+<tr>
+<td>L2 工程构建</td>
+<td><code>catkin_make</code> 或 MkDocs 严格构建</td>
+<td>工程能够完成构建</td>
+</tr>
+<tr>
+<td>L3 基础 SITL</td>
+<td>PX4、Gazebo、MAVROS 正常连接</td>
+<td>仿真基础链路可运行</td>
+</tr>
+<tr>
+<td>L4 单机任务</td>
+<td>完成指定轨迹或控制工况</td>
+<td>单机场景行为得到验证</td>
+</tr>
+<tr>
+<td>L5 多机任务</td>
+<td>完成指定编队场景</td>
+<td>当前规模和配置下多机链路可运行</td>
+</tr>
+</tbody>
+</table>
+<p>高等级包含更完整的运行验证，但仍不等于实机验证。仅完成 L1 时，不能写成“仿真测试通过”。</p>
+<h2 id="_9">用户验收清单<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<p>收到 Agent 结果后，建议逐项检查：</p>
+<h3 id="_10">修改范围<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<ul>
+<li>是否只改了批准的文件；</li>
+<li>是否保留了原有页面、话题和 launch 兼容性；</li>
+<li>是否误改 Git remote、身份或无关配置；</li>
+<li>是否保留了用户已有的未提交修改。</li>
+</ul>
+<h3 id="_11">技术内容<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<ul>
+<li>算法公式是否来自当前源码；</li>
+<li>坐标系、单位、角度顺序和数组形状是否明确；</li>
+<li>单机与多机命名空间是否正确；</li>
+<li>是否检查除零、NaN、零向量和异常时间步；</li>
+<li>控制量是否保留合理限幅。</li>
+</ul>
+<h3 id="_12">验证证据<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<ul>
+<li>是否写明执行了哪些命令；</li>
+<li>是否区分构建成功与仿真运行成功；</li>
+<li>是否提供第一处失败和未验证内容；</li>
+<li>是否说明测试机型、数量、轨迹和参数；</li>
+<li>是否更新相关文档。</li>
+</ul>
+<h2 id="_13">推荐的完成报告格式<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h2>
+<p>可以要求 Agent 最终按以下格式回复：</p>
+<pre><code class="language-text">完成内容：
+- 修改内容及行为变化
+
+涉及文件：
+- 文件及用途
+
+验证结果：
+- 达到的验证等级
+- 实际执行的检查或仿真
+
+未验证内容：
+- 尚未运行或缺少环境的部分
+
+注意事项：
+- 坐标系、参数、兼容性和安全边界
+
+下一步：
+- 建议由用户确认或继续测试的内容
+</code></pre>
+<p>清晰的提示词不能代替验收，但可以让 Agent 从一开始就围绕正确源码、明确边界和可验证结果开展工作。</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../secondary-development/" class="btn btn-neutral float-left" title="二次开发流程"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../version-notes/" class="btn btn-neutral float-right" title="当前版本说明与边界">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>Copyright © 2026 深圳市牧空创新科技有限公司</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../secondary-development/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../version-notes/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

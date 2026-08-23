@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="SwiftWing 团队" /><link rel="canonical" href="https://swiftwing001.github.io/swiftwing-simulation-tutorial/reference/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>总览 - SwiftWing 仿真平台开发手册</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u603b\u89c8";
+        var mkdocs_page_input_path = "reference\\index.md";
+        var mkdocs_page_url = "/swiftwing-simulation-tutorial/reference/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> SwiftWing 仿真平台开发手册
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">首页</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">快速上手</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../1%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/">本机环境配置</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../2%E4%BD%BF%E7%94%A8Docker%E9%83%A8%E7%BD%B2%E4%BB%BF%E7%9C%9F%E7%8E%AF%E5%A2%83/">Docker 环境</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../3%E4%BB%BF%E7%9C%9Fdemo%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/">运行第一个 Demo</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../4uav_controller%E5%8A%9F%E8%83%BD%E5%8C%85/">控制功能包速览</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../5single_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">单机示例速览</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../6multi_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">多机示例速览</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../7launch%E6%96%87%E4%BB%B6%E4%BD%BF%E7%94%A8/">Launch 文件</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../8%E7%9B%B8%E5%85%B3%E9%93%BE%E6%8E%A5/">相关链接与排查</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">开发指南</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../guide/architecture/">平台架构与运行链路</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../guide/coordinates-and-interfaces/">坐标系、话题与服务</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../guide/controller-fw/">固定翼控制器</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../guide/controller-vtol/">垂起固定翼控制器</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../guide/controller-rotor/">多旋翼控制器</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../guide/gvf/">导航向量场（GVF）</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../guide/polynomial-trajectory/">分段多项式轨迹</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../guide/multi-uav/">多机路径跟踪与编队</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../guide/secondary-development/">二次开发流程</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../guide/local-agent-development/">使用本地 Agent 开发</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../guide/version-notes/">当前版本说明与边界</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">API 参考</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">总览</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#_1">接口稳定性</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >uav_controller</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="fw-class/">FW_class.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="vtol-class/">VTOL_class.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="rotor-class/">Rotor_class.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="controller-spawn-uav/">controller spawn_uav.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="pid/">myPID.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="utilities/">useful_function.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="vector-vtol-node/">vector_vtol.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="ground-truth-node/">get_local_pose.py</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >single_demo</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="single-spawn-uav/">single spawn_uav.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="gvf-circle/">gvf_circle.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="gvf-inclined-circle/">gvf_inclined_circle.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="gvf-lissajous/">gvf_lissajous.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="gvf-poly/">gvf_poly.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="polynomial/">Polynomial.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="polynomial-traj/">PolynomialTraj.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="trajectory-plotter/">plottrajectory3d.py</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >multi_demo</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="desire-path/">DesirePath.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="path-follow/">PathFollow.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="follower/">Follower.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="consensus-follow/">ConsensusFollow.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="formation-functions/">FormationFun.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="leader-node/">leader_uav.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="follower-node/">follower_uav.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="consensus-node/">consensus_uav.py</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">SwiftWing 仿真平台开发手册</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">API 参考</li>
+      <li class="breadcrumb-item active">总览</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="api">API 参考总览<a class="headerlink" href="#api" title="Permanent link">&para;</a></h1>
+<p>本节按源码文件列出当前 Python 实现中的全部有效函数和方法，包括公共接口、ROS 回调、控制核心、内部辅助函数与离线测试入口。三引号字符串中停用的旧代码不计入有效 API。</p>
+<p>当前共收录 <strong>225</strong> 个有效函数/方法，分布在 <strong>24</strong> 个源码文件中。</p>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th style="text-align: right;">函数/方法数</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="fw-class/"><code>FW_class.py</code></a></td>
+<td style="text-align: right;">21</td>
+<td>固定翼状态、MAVROS 通信、模式切换、姿态/推力控制以及速度向量转换。</td>
+</tr>
+<tr>
+<td><a href="vtol-class/"><code>VTOL_class.py</code></a></td>
+<td style="text-align: right;">22</td>
+<td>垂起固定翼的多旋翼/固定翼状态管理、转换服务和两阶段控制。</td>
+</tr>
+<tr>
+<td><a href="rotor-class/"><code>Rotor_class.py</code></a></td>
+<td style="text-align: right;">17</td>
+<td>多旋翼状态订阅、自动起飞以及位置、速度、加速度设定值发布。</td>
+</tr>
+<tr>
+<td><a href="controller-spawn-uav/"><code>uav_controller/spawn_uav.py</code></a></td>
+<td style="text-align: right;">12</td>
+<td>供多机示例读取状态、向统一控制话题发布指令的轻量封装。</td>
+</tr>
+<tr>
+<td><a href="pid/"><code>myPID.py</code></a></td>
+<td style="text-align: right;">2</td>
+<td>带 P/I/D 分项限幅、总输出限幅和状态边界保护的离散 PID。</td>
+</tr>
+<tr>
+<td><a href="utilities/"><code>useful_function.py</code></a></td>
+<td style="text-align: right;">5</td>
+<td>姿态、经纬度相对坐标和速度—纵向控制量转换工具。</td>
+</tr>
+<tr>
+<td><a href="vector-vtol-node/"><code>vector_vtol.py</code></a></td>
+<td style="text-align: right;">2</td>
+<td>垂起固定翼控制节点的控制指令回调。其主循环在模块顶层实现。</td>
+</tr>
+<tr>
+<td><a href="ground-truth-node/"><code>get_local_pose.py</code></a></td>
+<td style="text-align: right;">1</td>
+<td>把 Gazebo ModelStates 中的真值状态转发为单机或多机视觉位姿/速度话题。</td>
+</tr>
+<tr>
+<td><a href="single-spawn-uav/"><code>single_demo/spawn_uav.py</code></a></td>
+<td style="text-align: right;">12</td>
+<td>单机算法读取 MAVROS 与 Gazebo 状态、发送速度/姿态命令的主要开发接口。</td>
+</tr>
+<tr>
+<td><a href="gvf-circle/"><code>gvf_circle.py</code></a></td>
+<td style="text-align: right;">6</td>
+<td>二维圆轨迹隐式函数、梯度、切向量与归一化导航向量场。</td>
+</tr>
+<tr>
+<td><a href="gvf-inclined-circle/"><code>gvf_inclined_circle.py</code></a></td>
+<td style="text-align: right;">13</td>
+<td>圆柱面与倾斜平面交线的三维导航向量场。</td>
+</tr>
+<tr>
+<td><a href="gvf-lissajous/"><code>gvf_lissajous.py</code></a></td>
+<td style="text-align: right;">6</td>
+<td>带辅助路径参数的三维 Lissajous 参数曲线导航向量场。</td>
+</tr>
+<tr>
+<td><a href="gvf-poly/"><code>gvf_poly.py</code></a></td>
+<td style="text-align: right;">14</td>
+<td>多项式参数轨迹的高维 GVF、混合收敛矩阵与圆轨迹兼容实现。</td>
+</tr>
+<tr>
+<td><a href="polynomial/"><code>Polynomial.py</code></a></td>
+<td style="text-align: right;">14</td>
+<td>分段三次多项式的系数、位置以及一至三阶导数计算。</td>
+</tr>
+<tr>
+<td><a href="polynomial-traj/"><code>PolynomialTraj.py</code></a></td>
+<td style="text-align: right;">24</td>
+<td>多维三次多项式轨迹、误差导数、曲率/挠率与路径参数管理。</td>
+</tr>
+<tr>
+<td><a href="trajectory-plotter/"><code>plottrajectory3d.py</code></a></td>
+<td style="text-align: right;">7</td>
+<td>订阅无人机位姿并生成多种参考轨迹的三维绘图工具。</td>
+</tr>
+<tr>
+<td><a href="desire-path/"><code>DesirePath.py</code></a></td>
+<td style="text-align: right;">6</td>
+<td>二维折线路径投影、提前点和期望速度计算。</td>
+</tr>
+<tr>
+<td><a href="path-follow/"><code>PathFollow.py</code></a></td>
+<td style="text-align: right;">7</td>
+<td>基于双积分质点模型和连续时间 LQR 的领航路径跟踪器。</td>
+</tr>
+<tr>
+<td><a href="follower/"><code>Follower.py</code></a></td>
+<td style="text-align: right;">6</td>
+<td>把机体系编队偏移映射到航迹坐标系，并用 LQR 跟踪领航者。</td>
+</tr>
+<tr>
+<td><a href="consensus-follow/"><code>ConsensusFollow.py</code></a></td>
+<td style="text-align: right;">8</td>
+<td>融合路径收敛项、图拉普拉斯一致性项和 LQR 的分布式编队控制器。</td>
+</tr>
+<tr>
+<td><a href="formation-functions/"><code>FormationFun.py</code></a></td>
+<td style="text-align: right;">2</td>
+<td>圆形与紧凑矩形编队偏移生成函数。</td>
+</tr>
+<tr>
+<td><a href="leader-node/"><code>leader_uav.py</code></a></td>
+<td style="text-align: right;">4</td>
+<td>领航者 ROS 集成：更新状态、计算姿态并广播领航状态。</td>
+</tr>
+<tr>
+<td><a href="follower-node/"><code>follower_uav.py</code></a></td>
+<td style="text-align: right;">8</td>
+<td>跟随者 ROS 集成：订阅领航信息并计算编队控制量。</td>
+</tr>
+<tr>
+<td><a href="consensus-node/"><code>consensus_uav.py</code></a></td>
+<td style="text-align: right;">6</td>
+<td>一致性编队 ROS 集成：按图拓扑交换参考点并计算控制量。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_1">接口稳定性<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>当前源码没有单独声明稳定的公共 Python API。开发时建议把 <code>single_demo/scripts/uav_lib/spawn_uav.py</code> 中的状态属性与 <code>control_send()</code> 视为上层主要入口；控制器类和算法库中的其他方法应按源码版本管理。</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../guide/version-notes/" class="btn btn-neutral float-left" title="当前版本说明与边界"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="fw-class/" class="btn btn-neutral float-right" title="FW_class.py">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>Copyright © 2026 深圳市牧空创新科技有限公司</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../guide/version-notes/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="fw-class/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

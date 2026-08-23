@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="SwiftWing 团队" /><link rel="canonical" href="https://swiftwing001.github.io/swiftwing-simulation-tutorial/reference/polynomial-traj/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>PolynomialTraj.py - SwiftWing 仿真平台开发手册</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "PolynomialTraj.py";
+        var mkdocs_page_input_path = "reference\\polynomial-traj.md";
+        var mkdocs_page_url = "/swiftwing-simulation-tutorial/reference/polynomial-traj/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> SwiftWing 仿真平台开发手册
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">首页</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">快速上手</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/">本机环境配置</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2%E4%BD%BF%E7%94%A8Docker%E9%83%A8%E7%BD%B2%E4%BB%BF%E7%9C%9F%E7%8E%AF%E5%A2%83/">Docker 环境</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3%E4%BB%BF%E7%9C%9Fdemo%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/">运行第一个 Demo</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4uav_controller%E5%8A%9F%E8%83%BD%E5%8C%85/">控制功能包速览</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../5single_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">单机示例速览</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6multi_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">多机示例速览</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7launch%E6%96%87%E4%BB%B6%E4%BD%BF%E7%94%A8/">Launch 文件</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8%E7%9B%B8%E5%85%B3%E9%93%BE%E6%8E%A5/">相关链接与排查</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">开发指南</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/architecture/">平台架构与运行链路</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/coordinates-and-interfaces/">坐标系、话题与服务</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/controller-fw/">固定翼控制器</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/controller-vtol/">垂起固定翼控制器</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/controller-rotor/">多旋翼控制器</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/gvf/">导航向量场（GVF）</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/polynomial-trajectory/">分段多项式轨迹</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/multi-uav/">多机路径跟踪与编队</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/secondary-development/">二次开发流程</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/local-agent-development/">使用本地 Agent 开发</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guide/version-notes/">当前版本说明与边界</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">API 参考</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">总览</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >uav_controller</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../fw-class/">FW_class.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../vtol-class/">VTOL_class.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../rotor-class/">Rotor_class.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../controller-spawn-uav/">controller spawn_uav.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../pid/">myPID.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../utilities/">useful_function.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../vector-vtol-node/">vector_vtol.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../ground-truth-node/">get_local_pose.py</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >single_demo</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../single-spawn-uav/">single spawn_uav.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../gvf-circle/">gvf_circle.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../gvf-inclined-circle/">gvf_inclined_circle.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../gvf-lissajous/">gvf_lissajous.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../gvf-poly/">gvf_poly.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../polynomial/">Polynomial.py</a>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">PolynomialTraj.py</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#generate_ordered_path_points">generate_ordered_path_points</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#polynomialtraj3order__init__">PolynomialTraj3Order.__init__</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#polynomialtraj3orderautovel">PolynomialTraj3Order.AutoVel</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#polynomialtraj3orderautovelgetmidvec">PolynomialTraj3Order.AutoVel.GetMidVec</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#polynomialtraj3orderautotlist">PolynomialTraj3Order.AutoTlist</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#polynomialtraj3orderupdate">PolynomialTraj3Order.Update</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#polynomialtraj3orderadjustt">PolynomialTraj3Order.AdjustT</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#polynomialtraj3orderfindindex">PolynomialTraj3Order.FindIndex</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#polynomialtraj3orderphical">PolynomialTraj3Order.PhiCal</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#polynomialtraj3orderphijacobiancal">PolynomialTraj3Order.PhiJacobianCal</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#polynomialtraj3orderejacobiancal">PolynomialTraj3Order.EJacobianCal</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#polynomialtraj3orderehessiancal">PolynomialTraj3Order.EHessianCal</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#polynomialtraj3ordertangentcal">PolynomialTraj3Order.TangentCal</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#polynomialtraj3ordertangentvcal">PolynomialTraj3Order.TangentVCal</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#polynomialtraj3ordergetdesirep">PolynomialTraj3Order.GetDesireP</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#polynomialtraj3ordergetphi">PolynomialTraj3Order.GetPhi</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#polynomialtraj3ordergetphijacobian">PolynomialTraj3Order.GetPhiJacobian</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#polynomialtraj3ordergetejacobian">PolynomialTraj3Order.GetEJacobian</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#polynomialtraj3ordergetehessian">PolynomialTraj3Order.GetEHessian</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#polynomialtraj3ordergetsampletraj">PolynomialTraj3Order.GetSampleTraj</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#polynomialtraj3ordercurvecal">PolynomialTraj3Order.CurveCal</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#polynomialtraj3ordercurvecal2">PolynomialTraj3Order.CurveCal2</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#polynomialtraj3orderthetacal">PolynomialTraj3Order.ThetaCal</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#polynomialtraj3orderthetacalget_d_theta">PolynomialTraj3Order.ThetaCal.get_d_theta</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../trajectory-plotter/">plottrajectory3d.py</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >multi_demo</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../desire-path/">DesirePath.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../path-follow/">PathFollow.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../follower/">Follower.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../consensus-follow/">ConsensusFollow.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../formation-functions/">FormationFun.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../leader-node/">leader_uav.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../follower-node/">follower_uav.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../consensus-node/">consensus_uav.py</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">SwiftWing 仿真平台开发手册</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">API 参考</li>
+          <li class="breadcrumb-item">single_demo</li>
+      <li class="breadcrumb-item active">PolynomialTraj.py</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="polynomialtrajpy-api"><code>PolynomialTraj.py</code> API 参考<a class="headerlink" href="#polynomialtrajpy-api" title="Permanent link">&para;</a></h1>
+<p>多维三次多项式轨迹、误差导数、曲率/挠率与路径参数管理。</p>
+<ul>
+<li>源码路径：<code>single_demo/scripts/gvf_lib/PolynomialTraj.py</code></li>
+<li>本页函数/方法数：<strong>24</strong></li>
+<li>行号对应本文档生成时采用的源码版本；源码调整后应重新生成本页。</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">阅读方式</p>
+<p>本页用于快速检索签名与调用关系。核心控制和算法推导请先阅读“开发指南”中的对应章节。</p>
+</div>
+<h2 id="generate_ordered_path_points"><code>generate_ordered_path_points</code><a class="headerlink" href="#generate_ordered_path_points" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">generate_ordered_path_points(num_points, grid_size=5000)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 7 行</li>
+<li><strong>类别</strong>：内部计算/辅助</li>
+<li><strong>作用</strong>：源码内部辅助函数；结合签名、状态写入和主要调用可定位其在调用链中的职责。</li>
+<li><strong>主要调用</strong>：<code>int</code>, <code>np.ceil</code>, <code>np.column_stack</code>, <code>np.linspace</code>, <code>np.meshgrid</code>, <code>np.random.shuffle</code>, <code>np.sqrt</code>, <code>np.zeros</code>, <code>xx.ravel</code>, <code>yy.ravel</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="polynomialtraj3order__init__"><code>PolynomialTraj3Order.__init__</code><a class="headerlink" href="#polynomialtraj3order__init__" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">__init__(self, dimension, points, vel=[], auto_vel_flag=1, loop_flag=0)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 31 行</li>
+<li><strong>类别</strong>：初始化</li>
+<li><strong>作用</strong>：初始化 <code>PolynomialTraj3Order</code> 的参数、状态缓存以及所需的通信或算法对象。</li>
+<li><strong>主要调用</strong>：<code>Polynomial3Order</code>, <code>np.append</code>, <code>np.array</code>, <code>np.ones</code>, <code>np.zeros</code>, <code>range</code>, <code>self.AdjustT</code>, <code>self.AutoTlist</code>, <code>self.AutoVel</code>, <code>self.GetDesireP</code></li>
+<li><strong>写入状态</strong>：<code>self.AdjustT_t</code>, <code>self.dimension</code>, <code>self.e_hessian</code>, <code>self.e_jacobian</code>, <code>self.loop_flag</code>, <code>self.phi</code>, <code>self.phi_jacobian</code>, <code>self.points</code>, <code>self.polys</code>, <code>self.pos_record</code>, <code>self.t_list</code>, <code>self.v</code>, <code>self.vel</code></li>
+</ul>
+<h2 id="polynomialtraj3orderautovel"><code>PolynomialTraj3Order.AutoVel</code><a class="headerlink" href="#polynomialtraj3orderautovel" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">AutoVel(self)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 62 行</li>
+<li><strong>类别</strong>：内部计算/辅助</li>
+<li><strong>作用</strong>：根据相邻路径段方向自动生成各关键点的三次多项式边界速度。</li>
+<li><strong>主要调用</strong>：<code>GetMidVec</code>, <code>len</code>, <code>np.append</code>, <code>np.linalg.norm</code>, <code>np.zeros</code>, <code>range</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="polynomialtraj3orderautovelgetmidvec"><code>PolynomialTraj3Order.AutoVel.GetMidVec</code><a class="headerlink" href="#polynomialtraj3orderautovelgetmidvec" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">GetMidVec(vec1, vec2)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 63 行</li>
+<li><strong>类别</strong>：算法查询/计算</li>
+<li><strong>作用</strong>：计算并返回名称所指的轨迹、误差或几何量。具体定义见本页所属模块说明。</li>
+<li><strong>主要调用</strong>：<code>np.linalg.norm</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="polynomialtraj3orderautotlist"><code>PolynomialTraj3Order.AutoTlist</code><a class="headerlink" href="#polynomialtraj3orderautotlist" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">AutoTlist(self)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 95 行</li>
+<li><strong>类别</strong>：内部计算/辅助</li>
+<li><strong>作用</strong>：按路径段长度和内部参考速度分配每段的路径参数区间。</li>
+<li><strong>主要调用</strong>：<code>len</code>, <code>np.append</code>, <code>np.array</code>, <code>np.linalg.norm</code>, <code>range</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="polynomialtraj3orderupdate"><code>PolynomialTraj3Order.Update</code><a class="headerlink" href="#polynomialtraj3orderupdate" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">Update(self, pos, t)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 110 行</li>
+<li><strong>类别</strong>：内部计算/辅助</li>
+<li><strong>作用</strong>：更新输入对应的内部缓存，避免后续计算重复执行。</li>
+<li><strong>主要调用</strong>：<code>np.all</code>, <code>np.array</code>, <code>self.AdjustT</code>, <code>self.EHessianCal</code>, <code>self.EJacobianCal</code>, <code>self.PhiCal</code>, <code>self.PhiJacobianCal</code></li>
+<li><strong>写入状态</strong>：<code>self.AdjustT_t</code>, <code>self.e_hessian</code>, <code>self.e_jacobian</code>, <code>self.phi</code>, <code>self.phi_jacobian</code>, <code>self.pos_record</code></li>
+</ul>
+<h2 id="polynomialtraj3orderadjustt"><code>PolynomialTraj3Order.AdjustT</code><a class="headerlink" href="#polynomialtraj3orderadjustt" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">AdjustT(self, t)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 124 行</li>
+<li><strong>类别</strong>：内部计算/辅助</li>
+<li><strong>作用</strong>：对闭合路径循环路径参数，对开放路径执行端点钳位。</li>
+<li><strong>主要调用</strong>：无显式函数调用</li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="polynomialtraj3orderfindindex"><code>PolynomialTraj3Order.FindIndex</code><a class="headerlink" href="#polynomialtraj3orderfindindex" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">FindIndex(self, t)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 145 行</li>
+<li><strong>类别</strong>：内部计算/辅助</li>
+<li><strong>作用</strong>：查找路径参数所在的分段多项式区间。</li>
+<li><strong>主要调用</strong>：<code>FindIndex</code>, <code>self.AdjustT</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="polynomialtraj3orderphical"><code>PolynomialTraj3Order.PhiCal</code><a class="headerlink" href="#polynomialtraj3orderphical" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">PhiCal(self, pos, t)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 150 行</li>
+<li><strong>类别</strong>：内部计算/辅助</li>
+<li><strong>作用</strong>：计算实际位置与参数轨迹期望位置之间的逐维误差。</li>
+<li><strong>主要调用</strong>：<code>GetPos</code>, <code>np.array</code>, <code>range</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="polynomialtraj3orderphijacobiancal"><code>PolynomialTraj3Order.PhiJacobianCal</code><a class="headerlink" href="#polynomialtraj3orderphijacobiancal" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">PhiJacobianCal(self, t)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 155 行</li>
+<li><strong>类别</strong>：内部计算/辅助</li>
+<li><strong>作用</strong>：构造位置—路径参数扩展空间中的轨迹误差雅可比。</li>
+<li><strong>主要调用</strong>：<code>GetD</code>, <code>np.append</code>, <code>np.array</code>, <code>np.eye</code>, <code>range</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="polynomialtraj3orderejacobiancal"><code>PolynomialTraj3Order.EJacobianCal</code><a class="headerlink" href="#polynomialtraj3orderejacobiancal" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">EJacobianCal(self, t)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 162 行</li>
+<li><strong>类别</strong>：内部计算/辅助</li>
+<li><strong>作用</strong>：计算二次误差能量对位置和路径参数的梯度。</li>
+<li><strong>主要调用</strong>：<code>GetD</code>, <code>np.append</code>, <code>np.array</code>, <code>range</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="polynomialtraj3orderehessiancal"><code>PolynomialTraj3Order.EHessianCal</code><a class="headerlink" href="#polynomialtraj3orderehessiancal" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">EHessianCal(self, t)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 168 行</li>
+<li><strong>类别</strong>：内部计算/辅助</li>
+<li><strong>作用</strong>：计算误差能量 Hessian 的源码近似形式。</li>
+<li><strong>主要调用</strong>：<code>GetD</code>, <code>GetDD</code>, <code>np.array</code>, <code>np.eye</code>, <code>np.sum</code>, <code>range</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="polynomialtraj3ordertangentcal"><code>PolynomialTraj3Order.TangentCal</code><a class="headerlink" href="#polynomialtraj3ordertangentcal" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">TangentCal(self, t)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 183 行</li>
+<li><strong>类别</strong>：内部计算/辅助</li>
+<li><strong>作用</strong>：计算并归一化参数轨迹的一阶导数，得到单位切向量。</li>
+<li><strong>主要调用</strong>：<code>GetD</code>, <code>np.array</code>, <code>np.linalg.norm</code>, <code>range</code>, <code>self.AdjustT</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="polynomialtraj3ordertangentvcal"><code>PolynomialTraj3Order.TangentVCal</code><a class="headerlink" href="#polynomialtraj3ordertangentvcal" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">TangentVCal(self, t)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 190 行</li>
+<li><strong>类别</strong>：内部计算/辅助</li>
+<li><strong>作用</strong>：返回参数轨迹未归一化的一阶导数。</li>
+<li><strong>主要调用</strong>：<code>GetD</code>, <code>np.array</code>, <code>range</code>, <code>self.AdjustT</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="polynomialtraj3ordergetdesirep"><code>PolynomialTraj3Order.GetDesireP</code><a class="headerlink" href="#polynomialtraj3ordergetdesirep" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">GetDesireP(self, t)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 196 行</li>
+<li><strong>类别</strong>：算法查询/计算</li>
+<li><strong>作用</strong>：按路径参数分别求各维分段多项式位置。</li>
+<li><strong>主要调用</strong>：<code>GetPos</code>, <code>np.array</code>, <code>range</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="polynomialtraj3ordergetphi"><code>PolynomialTraj3Order.GetPhi</code><a class="headerlink" href="#polynomialtraj3ordergetphi" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">GetPhi(self, pos, t)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 201 行</li>
+<li><strong>类别</strong>：算法查询/计算</li>
+<li><strong>作用</strong>：计算当前位置相对隐式曲面或参数轨迹的约束误差。</li>
+<li><strong>主要调用</strong>：<code>self.Update</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="polynomialtraj3ordergetphijacobian"><code>PolynomialTraj3Order.GetPhiJacobian</code><a class="headerlink" href="#polynomialtraj3ordergetphijacobian" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">GetPhiJacobian(self, pos, t)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 205 行</li>
+<li><strong>类别</strong>：算法查询/计算</li>
+<li><strong>作用</strong>：更新缓存并返回轨迹约束函数的雅可比矩阵。</li>
+<li><strong>主要调用</strong>：<code>self.Update</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="polynomialtraj3ordergetejacobian"><code>PolynomialTraj3Order.GetEJacobian</code><a class="headerlink" href="#polynomialtraj3ordergetejacobian" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">GetEJacobian(self, pos, t)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 209 行</li>
+<li><strong>类别</strong>：算法查询/计算</li>
+<li><strong>作用</strong>：更新缓存并返回标量误差能量的梯度。</li>
+<li><strong>主要调用</strong>：<code>self.Update</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="polynomialtraj3ordergetehessian"><code>PolynomialTraj3Order.GetEHessian</code><a class="headerlink" href="#polynomialtraj3ordergetehessian" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">GetEHessian(self, pos, t)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 213 行</li>
+<li><strong>类别</strong>：算法查询/计算</li>
+<li><strong>作用</strong>：更新缓存并返回标量误差能量的 Hessian 近似。</li>
+<li><strong>主要调用</strong>：<code>self.Update</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="polynomialtraj3ordergetsampletraj"><code>PolynomialTraj3Order.GetSampleTraj</code><a class="headerlink" href="#polynomialtraj3ordergetsampletraj" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">GetSampleTraj(self, point_amount=200)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 217 行</li>
+<li><strong>类别</strong>：算法查询/计算</li>
+<li><strong>作用</strong>：等间隔采样路径参数，返回参考轨迹点与对应参数。</li>
+<li><strong>主要调用</strong>：<code>np.append</code>, <code>np.array</code>, <code>np.linspace</code>, <code>np.zeros</code>, <code>self.GetDesireP</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="polynomialtraj3ordercurvecal"><code>PolynomialTraj3Order.CurveCal</code><a class="headerlink" href="#polynomialtraj3ordercurvecal" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">CurveCal(self, t)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 226 行</li>
+<li><strong>类别</strong>：内部计算/辅助</li>
+<li><strong>作用</strong>：基于分段多项式系数计算三维曲率、挠率及副法向量。</li>
+<li><strong>主要调用</strong>：<code>GetMandPara</code>, <code>dTCal</code>, <code>ddTCal</code>, <code>np.array</code>, <code>np.concatenate</code>, <code>np.linalg.norm</code>, <code>np.reshape</code>, <code>np.squeeze</code>, <code>print</code>, <code>self.AdjustT</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="polynomialtraj3ordercurvecal2"><code>PolynomialTraj3Order.CurveCal2</code><a class="headerlink" href="#polynomialtraj3ordercurvecal2" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">CurveCal2(self, t)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 264 行</li>
+<li><strong>类别</strong>：内部计算/辅助</li>
+<li><strong>作用</strong>：用一至三阶导数计算挠率的另一种实现。</li>
+<li><strong>主要调用</strong>：<code>Get3D</code>, <code>GetD</code>, <code>GetDD</code>, <code>np.array</code>, <code>np.cross</code>, <code>np.linalg.norm</code>, <code>np.reshape</code>, <code>np.squeeze</code>, <code>range</code>, <code>self.AdjustT</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="polynomialtraj3orderthetacal"><code>PolynomialTraj3Order.ThetaCal</code><a class="headerlink" href="#polynomialtraj3orderthetacal" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">ThetaCal(self, theta_0, t_now, dt)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 279 行</li>
+<li><strong>类别</strong>：内部计算/辅助</li>
+<li><strong>作用</strong>：对挠率沿路径参数积分，更新移动标架旋转角。</li>
+<li><strong>主要调用</strong>：<code>integrate.quad</code>, <code>self.CurveCal2</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+<h2 id="polynomialtraj3orderthetacalget_d_theta"><code>PolynomialTraj3Order.ThetaCal.get_d_theta</code><a class="headerlink" href="#polynomialtraj3orderthetacalget_d_theta" title="Permanent link">&para;</a></h2>
+<pre><code class="language-python">get_d_theta(t_now)
+</code></pre>
+<ul>
+<li><strong>源码位置</strong>：第 281 行</li>
+<li><strong>类别</strong>：算法查询/计算</li>
+<li><strong>作用</strong>：源码内部辅助函数；结合签名、状态写入和主要调用可定位其在调用链中的职责。</li>
+<li><strong>主要调用</strong>：<code>self.CurveCal2</code></li>
+<li><strong>写入状态</strong>：不直接写入对象属性</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../polynomial/" class="btn btn-neutral float-left" title="Polynomial.py"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../trajectory-plotter/" class="btn btn-neutral float-right" title="plottrajectory3d.py">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>Copyright © 2026 深圳市牧空创新科技有限公司</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../polynomial/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../trajectory-plotter/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

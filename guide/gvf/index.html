@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="SwiftWing 团队" /><link rel="canonical" href="https://swiftwing001.github.io/swiftwing-simulation-tutorial/guide/gvf/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>导航向量场（GVF） - SwiftWing 仿真平台开发手册</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u5bfc\u822a\u5411\u91cf\u573a\uff08GVF\uff09";
+        var mkdocs_page_input_path = "guide\\gvf.md";
+        var mkdocs_page_url = "/swiftwing-simulation-tutorial/guide/gvf/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> SwiftWing 仿真平台开发手册
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">首页</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">快速上手</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/">本机环境配置</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2%E4%BD%BF%E7%94%A8Docker%E9%83%A8%E7%BD%B2%E4%BB%BF%E7%9C%9F%E7%8E%AF%E5%A2%83/">Docker 环境</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3%E4%BB%BF%E7%9C%9Fdemo%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/">运行第一个 Demo</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4uav_controller%E5%8A%9F%E8%83%BD%E5%8C%85/">控制功能包速览</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../5single_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">单机示例速览</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6multi_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">多机示例速览</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7launch%E6%96%87%E4%BB%B6%E4%BD%BF%E7%94%A8/">Launch 文件</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8%E7%9B%B8%E5%85%B3%E9%93%BE%E6%8E%A5/">相关链接与排查</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">开发指南</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../architecture/">平台架构与运行链路</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../coordinates-and-interfaces/">坐标系、话题与服务</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../controller-fw/">固定翼控制器</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../controller-vtol/">垂起固定翼控制器</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../controller-rotor/">多旋翼控制器</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">导航向量场（GVF）</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#_1">通用结构</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_2">二维圆轨迹</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_3">倾斜圆：两个隐式曲面的交线</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#lissajous">Lissajous 参数曲线</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#gvf_1">多项式参数轨迹 GVF</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_4">螺旋上升</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_5">数值条件</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../polynomial-trajectory/">分段多项式轨迹</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../multi-uav/">多机路径跟踪与编队</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../secondary-development/">二次开发流程</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../local-agent-development/">使用本地 Agent 开发</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../version-notes/">当前版本说明与边界</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">API 参考</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../reference/">总览</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >uav_controller</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/fw-class/">FW_class.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/vtol-class/">VTOL_class.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/rotor-class/">Rotor_class.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/controller-spawn-uav/">controller spawn_uav.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/pid/">myPID.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/utilities/">useful_function.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/vector-vtol-node/">vector_vtol.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/ground-truth-node/">get_local_pose.py</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >single_demo</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/single-spawn-uav/">single spawn_uav.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/gvf-circle/">gvf_circle.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/gvf-inclined-circle/">gvf_inclined_circle.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/gvf-lissajous/">gvf_lissajous.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/gvf-poly/">gvf_poly.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/polynomial/">Polynomial.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/polynomial-traj/">PolynomialTraj.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/trajectory-plotter/">plottrajectory3d.py</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >multi_demo</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/desire-path/">DesirePath.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/path-follow/">PathFollow.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/follower/">Follower.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/consensus-follow/">ConsensusFollow.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/formation-functions/">FormationFun.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/leader-node/">leader_uav.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/follower-node/">follower_uav.py</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/consensus-node/">consensus_uav.py</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">SwiftWing 仿真平台开发手册</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">开发指南</li>
+      <li class="breadcrumb-item active">导航向量场（GVF）</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="gvf">导航向量场（GVF）算法<a class="headerlink" href="#gvf" title="Permanent link">&para;</a></h1>
+<p>GVF（Guidance Vector Field）把“沿路径前进”和“向路径收敛”合成为一个连续向量场。单机示例将单位导航向量乘以巡航速度，再通过 <code>/control_signal/vector</code> 发送给机型控制器。</p>
+<h2 id="_1">通用结构<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>对于由隐式函数 <code>φ(p)=0</code> 描述的路径，源码中的向量场可以概括为：</p>
+<pre><code class="language-text">guide = tangent - K · error · gradient
+</code></pre>
+<ul>
+<li><code>tangent</code>：沿目标路径的传输项；</li>
+<li><code>error · gradient</code>：垂直于目标路径的收敛项；</li>
+<li><code>K</code>：收敛增益；</li>
+<li>最后通常按空间速度部分归一化。</li>
+</ul>
+<p>增益越大，远离路径时收敛越强，但指令方向变化也可能更激烈。调参应同时观察横向误差、滚转角、速度变化和数值稳定性。</p>
+<h2 id="_2">二维圆轨迹<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>目标圆心为 <code>c</code>，半径为 <code>r</code>。<code>gvf_circle.circle</code> 使用有符号径向误差：</p>
+<pre><code class="language-text">φ(p) = ||p-c|| - r
+grad φ = (p-c) / ||p-c||
+tau = R90 · grad φ
+omega = tau - k φ grad φ
+</code></pre>
+<p><code>get_tau()</code> 通过 90° 旋转矩阵选择顺时针或逆时针方向；<code>get_omega()</code> 将切向项与收敛项相加并归一化。圆心处梯度没有定义，源码返回零向量作为保护。</p>
+<p><code>circle_track.py</code> 的默认参数为：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th style="text-align: right;">默认值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>半径</td>
+<td style="text-align: right;">100 m</td>
+</tr>
+<tr>
+<td>收敛增益 <code>k</code></td>
+<td style="text-align: right;">0.03</td>
+</tr>
+<tr>
+<td>巡航速度</td>
+<td style="text-align: right;">15 m/s</td>
+</tr>
+<tr>
+<td>目标高度</td>
+<td style="text-align: right;">50 m</td>
+</tr>
+</tbody>
+</table>
+<p>高度方向没有使用圆 GVF，而是直接令 <code>v_z = 50 - z</code>。</p>
+<h2 id="_3">倾斜圆：两个隐式曲面的交线<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p><code>gvf_inclined_circle.py</code> 用圆柱面与倾斜平面的交线描述三维倾斜圆。</p>
+<p>圆柱约束：</p>
+<pre><code class="language-text">φ1(p) = ||p_circle - c_circle|| - r
+</code></pre>
+<p>倾斜平面约束：</p>
+<pre><code class="language-text">φ2(p) = n · p + d
+d = -n · point
+</code></pre>
+<p>两个曲面的梯度分别为 <code>J1</code>、<code>J2</code>。交线切向量由叉积得到：</p>
+<pre><code class="language-text">v_t = J1 × J2
+v_n = -k1 φ1 J1 - k2 φ2 J2
+v_g = normalize(v_t + v_n)
+</code></pre>
+<p><code>inclinecircle_track.py</code> 以 <code>normal_vector=[1,0,10]</code>、平面过点 <code>[0,0,150]</code>、圆柱半径 100 m 构造默认轨迹。</p>
+<h2 id="lissajous">Lissajous 参数曲线<a class="headerlink" href="#lissajous" title="Permanent link">&para;</a></h2>
+<p>三维 Lissajous 轨迹通过辅助路径参数 <code>w</code> 表示：</p>
+<pre><code class="language-text">p_i(w) = amplitude_i · cos(phase_i w + offset_i) + add_i
+φ_i(p,w) = p_i - p_i(w)
+</code></pre>
+<p>算法在扩展空间 <code>[x,y,z,w]</code> 中构造误差雅可比。<code>GetGuidVec()</code> 使用：</p>
+<pre><code class="language-text">converge = -φᵀ K Dφ
+transport = -[Dφ 的 w 列, -1]
+guide = converge + transport
+</code></pre>
+<p>空间分量按模长归一化，最后一个分量决定路径参数 <code>w</code> 的推进速度。<code>lissajous_track.py</code> 中的更新方式为：</p>
+<pre><code class="language-text">w += cruise_speed · guide_w · dt
+velocity_sp = cruise_speed · guide_xyz
+</code></pre>
+<p>这种扩展状态方法能处理同一空间位置可能对应多个路径参数的曲线。</p>
+<h2 id="gvf_1">多项式参数轨迹 GVF<a class="headerlink" href="#gvf_1" title="Permanent link">&para;</a></h2>
+<p>多项式轨迹同样把路径参数 <code>t</code> 加入状态。目标流形由：</p>
+<pre><code class="language-text">φ_i(p,t) = p_i - f_i(t)
+</code></pre>
+<p>定义。<code>gvf_poly.GVF</code> 分别计算：</p>
+<ol>
+<li><code>GetTransVec()</code>：对误差雅可比做广义叉积（楔积），得到沿轨迹方向的传输向量；</li>
+<li><code>GetConvergeVec()</code>：用误差能量梯度和可选 Hessian 修正产生收敛向量；</li>
+<li>将收敛向量在传输方向上的投影去除；</li>
+<li>按 <code>ori</code> 选择正/反方向，组合并归一化；</li>
+<li>返回 <code>[vx,vy,vz,dt]</code> 方向。</li>
+</ol>
+<p>核心组合为：</p>
+<pre><code class="language-text">converge_perp = converge - projection(converge, transport)
+vec = (-1)^ori transport - converge_perp
+</code></pre>
+<p>当 <code>mc_flag=1</code> 时，源码根据 Hessian 最小特征值增加对角修正，使矩阵保持最小正定裕量，再用于收敛方向计算。</p>
+<h2 id="_4">螺旋上升<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p><code>spiraling_up.py</code> 复用二维圆 GVF，水平速度沿圆向量场，垂向速度固定为 2 m/s。它不是单独的三维隐式曲线算法，而是“二维闭环 + 恒定爬升率”的组合示例。</p>
+<h2 id="_5">数值条件<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<ul>
+<li>任何归一化前都需要检查向量模长；部分实现已保护，部分实现没有。</li>
+<li>曲面交线处若两个梯度平行，叉积为零，导航方向无法确定。</li>
+<li>Lissajous 与多项式 GVF 的路径参数推进速度可能改变符号，应记录 <code>w/t</code> 随时间的变化。</li>
+<li>增大 <code>k</code> 前，应确认机型允许的最大滚转角和横向加速度。</li>
+<li>修改轨迹尺度后应重新调节 <code>k</code>；同一数值不保证在 10 m 和 1000 m 路径上具有相同效果。</li>
+</ul>
+<p>完整函数参考：<a href="../../reference/gvf-circle/"><code>gvf_circle.py</code></a>、<a href="../../reference/gvf-inclined-circle/"><code>gvf_inclined_circle.py</code></a>、<a href="../../reference/gvf-lissajous/"><code>gvf_lissajous.py</code></a>、<a href="../../reference/gvf-poly/"><code>gvf_poly.py</code></a>。</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../controller-rotor/" class="btn btn-neutral float-left" title="多旋翼控制器"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../polynomial-trajectory/" class="btn btn-neutral float-right" title="分段多项式轨迹">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>Copyright © 2026 深圳市牧空创新科技有限公司</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../controller-rotor/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../polynomial-trajectory/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
