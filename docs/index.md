@@ -1,18 +1,28 @@
 # SwiftWing 仿真平台开发手册
 
-SwiftWing 仿真平台面向固定翼、垂起固定翼和多旋翼的决策、规划、制导与多机算法验证。平台基于 ROS Noetic、PX4 SITL 与 Gazebo Classic，通过统一状态和控制接口，把上层算法与飞控通信、起飞流程和机型控制解耦。
+平台基于 ROS Noetic、PX4 SITL 和 Gazebo Classic，支持固定翼、垂起固定翼和多旋翼仿真。首次使用时，建议先跑通固定翼圆轨迹，再切换机型或尝试多机编队。
 
-本手册同时提供两条阅读路线：第一次运行平台时，从“快速上手”开始；需要理解或修改源码时，进入“开发指南”和“API 参考”。
+<div class="sim-summary"><span><b>3 种机型</b>单机仿真</span><span><b>6 架飞机</b>编队示例</span><span><b>225 个</b>函数与方法</span></div>
 
-## 5 分钟了解平台
+## 环境与首次运行
 
-| 模块 | 作用 |
+1. **选择安装方式。** 在本机配置依赖时，请看[本机安装](1仿真平台环境配置.md)。使用容器时，请看 [Docker 部署](2使用Docker部署仿真环境.md)。两种方式任选其一。
+2. **运行[固定翼圆轨迹示例](3仿真demo快速上手.md)。** 在第一个终端启动仿真环境，确认 MAVROS 已连接 PX4，再在第二个终端运行控制示例。
+3. **切换仿真场景。** 查看 [Launch 启动文件](7launch文件使用.md)，选择单机或多机配置。启动异常时可查阅[常见问题](8相关链接.md)。
+
+## 功能包与示例
+
+| 功能包 | 用途 |
 | --- | --- |
-| `uav_controller` | 状态订阅、MAVROS 服务、固定翼/垂起/多旋翼控制 |
-| `single_demo` | 圆、倾斜圆、Lissajous、多项式与螺旋轨迹示例 |
-| `multi_demo` | 路径跟踪、领航—跟随和分布式一致性编队 |
-| `px4_launch` | 单机与 6 机 PX4 SITL、Gazebo、MAVROS 启动 |
-| `docker` | Ubuntu 20.04 + ROS Noetic + PX4 的容器模板 |
+| [`uav_controller`](4uav_controller功能包.md) | 读取飞行状态、调用 MAVROS 服务和控制不同机型 |
+| [`single_demo`](5single_demo功能包.md) | 运行圆、倾斜圆、Lissajous 曲线、多项式和螺旋轨迹示例 |
+| [`multi_demo`](6multi_demo功能包.md) | 运行多机路径跟踪、领航跟随和分布式一致性编队示例 |
+| [`px4_launch`](7launch文件使用.md) | 启动单机或 6 机的 PX4 SITL、Gazebo 和 MAVROS |
+| [`docker`](2使用Docker部署仿真环境.md) | 使用 Ubuntu 20.04、ROS Noetic 和 PX4 容器模板 |
+
+## 平台架构与控制器
+
+[架构与运行链路](guide/architecture.md)　·　[坐标系、话题与服务](guide/coordinates-and-interfaces.md)
 
 ```text
 上层轨迹/编队算法
@@ -23,43 +33,29 @@ PX4 SITL
     ↔ Gazebo Classic
 ```
 
-## 快速上手
+按机型查看控制器实现：[固定翼](guide/controller-fw.md)　·　[垂起固定翼](guide/controller-vtol.md)　·　[多旋翼](guide/controller-rotor.md)
 
-适合第一次使用平台，保留原使用手册中已经形成的环境安装和运行流程：
+## 轨迹与编队
 
-1. [本机环境配置](1仿真平台环境配置.md)：安装 ROS、PX4、MAVROS 与 Python 依赖。
-2. [Docker 环境](2使用Docker部署仿真环境.md)：使用容器复现固定依赖组合。
-3. [运行第一个 Demo](3仿真demo快速上手.md)：完成固定翼圆轨迹并切换机型/轨迹。
-4. [单机示例](5single_demo功能包.md)：了解状态对象与 `control_send()`。
-5. [多机示例](6multi_demo功能包.md)：运行 6 机领航—跟随或一致性编队。
+[导航向量场（GVF）](guide/gvf.md)　·　[分段多项式轨迹](guide/polynomial-trajectory.md)　·　[多机路径跟踪与编队](guide/multi-uav.md)
 
 ## 开发指南
 
-适合修改算法、控制器或仿真规模：
-
-1. [平台架构与运行链路](guide/architecture.md)
-2. [坐标系、话题与服务](guide/coordinates-and-interfaces.md)
-3. [固定翼控制器](guide/controller-fw.md)
-4. [垂起固定翼控制器](guide/controller-vtol.md)
-5. [多旋翼控制器](guide/controller-rotor.md)
-6. [导航向量场（GVF）算法](guide/gvf.md)
-7. [分段多项式轨迹](guide/polynomial-trajectory.md)
-8. [多机路径跟踪与编队算法](guide/multi-uav.md)
-9. [二次开发流程](guide/secondary-development.md)
-10. [使用本地 Agent 开发](guide/local-agent-development.md)
+[二次开发流程](guide/secondary-development.md)　·　[使用本地 Agent 开发](guide/local-agent-development.md)
 
 ## API 参考
 
-[API 参考总览](reference/index.md)按 24 个 Python 源码文件收录当前 **225 个有效函数和方法**，提供签名、源码行号、类别、职责、主要调用和状态写入。停用字符串中的旧函数不会列为有效 API。
+[函数与方法总览](reference/index.md)收录 24 个 Python 文件中的 225 个函数和方法。侧栏按功能包分组。查找同名文件时，请先确认它属于哪个包。
 
-## 当前适用范围
+- **控制器**　[`uav_controller/spawn_uav.py`](reference/controller-spawn-uav.md) 封装多机示例的状态读取与控制指令发布。
+- **单机示例**　[`single_demo/spawn_uav.py`](reference/single-spawn-uav.md) 提供单机状态读取和控制接口。
+- **多机示例**　从[领航节点](reference/leader-node.md)、[跟随节点](reference/follower-node.md)或[一致性节点](reference/consensus-node.md)查看调用关系。
 
-- Ubuntu 20.04 LTS；
-- ROS Noetic；
-- PX4 Autopilot v1.15.0；
-- Gazebo Classic；
-- Python 3；
-- 单机固定翼、垂起固定翼、多旋翼，以及 6 机固定翼/垂起编队示例。
+## 版本与支持
+
+本手册对应 Ubuntu 20.04 LTS、ROS Noetic、PX4 Autopilot v1.15.0、Gazebo Classic 和 Python 3。6 机编队示例适用于固定翼或垂起固定翼。
+
+[版本与适用范围](guide/version-notes.md)　·　[常见问题与相关链接](8相关链接.md)
 
 ROS 2、ArduPilot、混合机型编队和新增传感器不属于当前源码已经提供的功能，详见[当前版本说明与边界](guide/version-notes.md)。
 
