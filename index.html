@@ -9,10 +9,11 @@
     <link rel="stylesheet" href="css/theme.css" />
     <link rel="stylesheet" href="css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="stylesheets/manual.css" rel="stylesheet" />
     
       <script>
         // Current page data
-        var mkdocs_page_name = "\u9996\u9875";
+        var mkdocs_page_name = "\u624b\u518c\u603b\u89c8";
         var mkdocs_page_input_path = "index.md";
         var mkdocs_page_url = "/swiftwing-simulation-tutorial/";
       </script>
@@ -40,43 +41,48 @@
 
       <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-                <li class="toctree-l1 current"><a class="reference internal current" href="#">首页</a>
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">手册总览</a>
     <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#5">5 分钟了解平台</a>
+    <li class="toctree-l2"><a class="reference internal" href="#_1">环境与首次运行</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#_1">快速上手</a>
+    <li class="toctree-l2"><a class="reference internal" href="#_2">功能包与示例</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#_2">开发指南</a>
+    <li class="toctree-l2"><a class="reference internal" href="#_3">平台架构与控制器</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_4">轨迹与编队</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_5">开发指南</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#api">API 参考</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#_3">当前适用范围</a>
+    <li class="toctree-l2"><a class="reference internal" href="#_6">版本与支持</a>
     </li>
     </ul>
                 </li>
               </ul>
-              <p class="caption"><span class="caption-text">快速上手</span></p>
+              <p class="caption"><span class="caption-text">环境与首次运行</span></p>
               <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="1%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/">本机环境配置</a>
+                  <li class="toctree-l1"><a class="reference internal" href="1%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/">本机安装</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="2%E4%BD%BF%E7%94%A8Docker%E9%83%A8%E7%BD%B2%E4%BB%BF%E7%9C%9F%E7%8E%AF%E5%A2%83/">Docker 环境</a>
+                  <li class="toctree-l1"><a class="reference internal" href="2%E4%BD%BF%E7%94%A8Docker%E9%83%A8%E7%BD%B2%E4%BB%BF%E7%9C%9F%E7%8E%AF%E5%A2%83/">Docker 部署</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="3%E4%BB%BF%E7%9C%9Fdemo%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/">运行第一个 Demo</a>
+                  <li class="toctree-l1"><a class="reference internal" href="3%E4%BB%BF%E7%9C%9Fdemo%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/">第一个示例 · 固定翼圆轨迹</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="4uav_controller%E5%8A%9F%E8%83%BD%E5%8C%85/">控制功能包速览</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="5single_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">单机示例速览</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="6multi_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">多机示例速览</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="7launch%E6%96%87%E4%BB%B6%E4%BD%BF%E7%94%A8/">Launch 文件</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="8%E7%9B%B8%E5%85%B3%E9%93%BE%E6%8E%A5/">相关链接与排查</a>
+                  <li class="toctree-l1"><a class="reference internal" href="7launch%E6%96%87%E4%BB%B6%E4%BD%BF%E7%94%A8/">Launch 启动文件</a>
                   </li>
               </ul>
-              <p class="caption"><span class="caption-text">开发指南</span></p>
+              <p class="caption"><span class="caption-text">功能包与示例</span></p>
               <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="guide/architecture/">平台架构与运行链路</a>
+                  <li class="toctree-l1"><a class="reference internal" href="4uav_controller%E5%8A%9F%E8%83%BD%E5%8C%85/">控制功能包</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="5single_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">单机示例</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="6multi_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">多机示例</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">平台架构与控制器</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="guide/architecture/">架构与运行链路</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="guide/coordinates-and-interfaces/">坐标系、话题与服务</a>
                   </li>
@@ -86,22 +92,26 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="guide/controller-rotor/">多旋翼控制器</a>
                   </li>
+              </ul>
+              <p class="caption"><span class="caption-text">轨迹与编队</span></p>
+              <ul>
                   <li class="toctree-l1"><a class="reference internal" href="guide/gvf/">导航向量场（GVF）</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="guide/polynomial-trajectory/">分段多项式轨迹</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="guide/multi-uav/">多机路径跟踪与编队</a>
                   </li>
+              </ul>
+              <p class="caption"><span class="caption-text">开发指南</span></p>
+              <ul>
                   <li class="toctree-l1"><a class="reference internal" href="guide/secondary-development/">二次开发流程</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="guide/local-agent-development/">使用本地 Agent 开发</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="guide/version-notes/">当前版本说明与边界</a>
-                  </li>
               </ul>
               <p class="caption"><span class="caption-text">API 参考</span></p>
               <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="reference/">总览</a>
+                  <li class="toctree-l1"><a class="reference internal" href="reference/">函数与方法总览</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" >uav_controller</a>
     <ul>
@@ -111,7 +121,7 @@
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="reference/rotor-class/">Rotor_class.py</a>
                 </li>
-                <li class="toctree-l2"><a class="reference internal" href="reference/controller-spawn-uav/">controller spawn_uav.py</a>
+                <li class="toctree-l2"><a class="reference internal" href="reference/controller-spawn-uav/">spawn_uav.py</a>
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="reference/pid/">myPID.py</a>
                 </li>
@@ -125,7 +135,7 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" >single_demo</a>
     <ul>
-                <li class="toctree-l2"><a class="reference internal" href="reference/single-spawn-uav/">single spawn_uav.py</a>
+                <li class="toctree-l2"><a class="reference internal" href="reference/single-spawn-uav/">spawn_uav.py</a>
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="reference/gvf-circle/">gvf_circle.py</a>
                 </li>
@@ -164,6 +174,13 @@
     </ul>
                   </li>
               </ul>
+              <p class="caption"><span class="caption-text">版本与支持</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="guide/version-notes/">版本与适用范围</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="8%E7%9B%B8%E5%85%B3%E9%93%BE%E6%8E%A5/">常见问题与相关链接</a>
+                  </li>
+              </ul>
       </div>
     </div>
     </nav>
@@ -178,7 +195,7 @@
         <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
     <li><a href="." class="icon icon-home" aria-label="Docs"></a></li>
-      <li class="breadcrumb-item active">首页</li>
+      <li class="breadcrumb-item active">手册总览</li>
     <li class="wy-breadcrumbs-aside">
     </li>
   </ul>
@@ -188,39 +205,48 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="swiftwing">SwiftWing 仿真平台开发手册<a class="headerlink" href="#swiftwing" title="Permanent link">&para;</a></h1>
-<p>SwiftWing 仿真平台面向固定翼、垂起固定翼和多旋翼的决策、规划、制导与多机算法验证。平台基于 ROS Noetic、PX4 SITL 与 Gazebo Classic，通过统一状态和控制接口，把上层算法与飞控通信、起飞流程和机型控制解耦。</p>
-<p>本手册同时提供两条阅读路线：第一次运行平台时，从“快速上手”开始；需要理解或修改源码时，进入“开发指南”和“API 参考”。</p>
-<h2 id="5">5 分钟了解平台<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<p>平台基于 ROS Noetic、PX4 SITL 和 Gazebo Classic，支持固定翼、垂起固定翼和多旋翼仿真。首次使用时，建议先跑通固定翼圆轨迹，再切换机型或尝试多机编队。</p>
+<div class="sim-summary"><span><b>3 种机型</b>单机仿真</span><span><b>6 架飞机</b>编队示例</span><span><b>225 个</b>函数与方法</span></div>
+
+<h2 id="_1">环境与首次运行<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>选择安装方式。</strong> 在本机配置依赖时，请看<a href="1%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/">本机安装</a>。使用容器时，请看 <a href="2%E4%BD%BF%E7%94%A8Docker%E9%83%A8%E7%BD%B2%E4%BB%BF%E7%9C%9F%E7%8E%AF%E5%A2%83/">Docker 部署</a>。两种方式任选其一。</li>
+<li><strong>运行<a href="3%E4%BB%BF%E7%9C%9Fdemo%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/">固定翼圆轨迹示例</a>。</strong> 在第一个终端启动仿真环境，确认 MAVROS 已连接 PX4，再在第二个终端运行控制示例。</li>
+<li><strong>切换仿真场景。</strong> 查看 <a href="7launch%E6%96%87%E4%BB%B6%E4%BD%BF%E7%94%A8/">Launch 启动文件</a>，选择单机或多机配置。启动异常时可查阅<a href="8%E7%9B%B8%E5%85%B3%E9%93%BE%E6%8E%A5/">常见问题</a>。</li>
+</ol>
+<h2 id="_2">功能包与示例<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>模块</th>
-<th>作用</th>
+<th>功能包</th>
+<th>用途</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>uav_controller</code></td>
-<td>状态订阅、MAVROS 服务、固定翼/垂起/多旋翼控制</td>
+<td><a href="4uav_controller%E5%8A%9F%E8%83%BD%E5%8C%85/"><code>uav_controller</code></a></td>
+<td>读取飞行状态、调用 MAVROS 服务和控制不同机型</td>
 </tr>
 <tr>
-<td><code>single_demo</code></td>
-<td>圆、倾斜圆、Lissajous、多项式与螺旋轨迹示例</td>
+<td><a href="5single_demo%E5%8A%9F%E8%83%BD%E5%8C%85/"><code>single_demo</code></a></td>
+<td>运行圆、倾斜圆、Lissajous 曲线、多项式和螺旋轨迹示例</td>
 </tr>
 <tr>
-<td><code>multi_demo</code></td>
-<td>路径跟踪、领航—跟随和分布式一致性编队</td>
+<td><a href="6multi_demo%E5%8A%9F%E8%83%BD%E5%8C%85/"><code>multi_demo</code></a></td>
+<td>运行多机路径跟踪、领航跟随和分布式一致性编队示例</td>
 </tr>
 <tr>
-<td><code>px4_launch</code></td>
-<td>单机与 6 机 PX4 SITL、Gazebo、MAVROS 启动</td>
+<td><a href="7launch%E6%96%87%E4%BB%B6%E4%BD%BF%E7%94%A8/"><code>px4_launch</code></a></td>
+<td>启动单机或 6 机的 PX4 SITL、Gazebo 和 MAVROS</td>
 </tr>
 <tr>
-<td><code>docker</code></td>
-<td>Ubuntu 20.04 + ROS Noetic + PX4 的容器模板</td>
+<td><a href="2%E4%BD%BF%E7%94%A8Docker%E9%83%A8%E7%BD%B2%E4%BB%BF%E7%9C%9F%E7%8E%AF%E5%A2%83/"><code>docker</code></a></td>
+<td>使用 Ubuntu 20.04、ROS Noetic 和 PX4 容器模板</td>
 </tr>
 </tbody>
 </table>
+<h2 id="_3">平台架构与控制器<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p><a href="guide/architecture/">架构与运行链路</a>　·　<a href="guide/coordinates-and-interfaces/">坐标系、话题与服务</a></p>
 <pre><code class="language-text">上层轨迹/编队算法
     ↓ 期望速度或姿态
 uav_controller
@@ -228,40 +254,21 @@ uav_controller
 PX4 SITL
     ↔ Gazebo Classic
 </code></pre>
-<h2 id="_1">快速上手<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<p>适合第一次使用平台，保留原使用手册中已经形成的环境安装和运行流程：</p>
-<ol>
-<li><a href="1%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/">本机环境配置</a>：安装 ROS、PX4、MAVROS 与 Python 依赖。</li>
-<li><a href="2%E4%BD%BF%E7%94%A8Docker%E9%83%A8%E7%BD%B2%E4%BB%BF%E7%9C%9F%E7%8E%AF%E5%A2%83/">Docker 环境</a>：使用容器复现固定依赖组合。</li>
-<li><a href="3%E4%BB%BF%E7%9C%9Fdemo%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/">运行第一个 Demo</a>：完成固定翼圆轨迹并切换机型/轨迹。</li>
-<li><a href="5single_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">单机示例</a>：了解状态对象与 <code>control_send()</code>。</li>
-<li><a href="6multi_demo%E5%8A%9F%E8%83%BD%E5%8C%85/">多机示例</a>：运行 6 机领航—跟随或一致性编队。</li>
-</ol>
-<h2 id="_2">开发指南<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<p>适合修改算法、控制器或仿真规模：</p>
-<ol>
-<li><a href="guide/architecture/">平台架构与运行链路</a></li>
-<li><a href="guide/coordinates-and-interfaces/">坐标系、话题与服务</a></li>
-<li><a href="guide/controller-fw/">固定翼控制器</a></li>
-<li><a href="guide/controller-vtol/">垂起固定翼控制器</a></li>
-<li><a href="guide/controller-rotor/">多旋翼控制器</a></li>
-<li><a href="guide/gvf/">导航向量场（GVF）算法</a></li>
-<li><a href="guide/polynomial-trajectory/">分段多项式轨迹</a></li>
-<li><a href="guide/multi-uav/">多机路径跟踪与编队算法</a></li>
-<li><a href="guide/secondary-development/">二次开发流程</a></li>
-<li><a href="guide/local-agent-development/">使用本地 Agent 开发</a></li>
-</ol>
+<p>按机型查看控制器实现：<a href="guide/controller-fw/">固定翼</a>　·　<a href="guide/controller-vtol/">垂起固定翼</a>　·　<a href="guide/controller-rotor/">多旋翼</a></p>
+<h2 id="_4">轨迹与编队<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p><a href="guide/gvf/">导航向量场（GVF）</a>　·　<a href="guide/polynomial-trajectory/">分段多项式轨迹</a>　·　<a href="guide/multi-uav/">多机路径跟踪与编队</a></p>
+<h2 id="_5">开发指南<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p><a href="guide/secondary-development/">二次开发流程</a>　·　<a href="guide/local-agent-development/">使用本地 Agent 开发</a></p>
 <h2 id="api">API 参考<a class="headerlink" href="#api" title="Permanent link">&para;</a></h2>
-<p><a href="reference/">API 参考总览</a>按 24 个 Python 源码文件收录当前 <strong>225 个有效函数和方法</strong>，提供签名、源码行号、类别、职责、主要调用和状态写入。停用字符串中的旧函数不会列为有效 API。</p>
-<h2 id="_3">当前适用范围<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p><a href="reference/">函数与方法总览</a>收录 24 个 Python 文件中的 225 个函数和方法。侧栏按功能包分组。查找同名文件时，请先确认它属于哪个包。</p>
 <ul>
-<li>Ubuntu 20.04 LTS；</li>
-<li>ROS Noetic；</li>
-<li>PX4 Autopilot v1.15.0；</li>
-<li>Gazebo Classic；</li>
-<li>Python 3；</li>
-<li>单机固定翼、垂起固定翼、多旋翼，以及 6 机固定翼/垂起编队示例。</li>
+<li><strong>控制器</strong>　<a href="reference/controller-spawn-uav/"><code>uav_controller/spawn_uav.py</code></a> 封装多机示例的状态读取与控制指令发布。</li>
+<li><strong>单机示例</strong>　<a href="reference/single-spawn-uav/"><code>single_demo/spawn_uav.py</code></a> 提供单机状态读取和控制接口。</li>
+<li><strong>多机示例</strong>　从<a href="reference/leader-node/">领航节点</a>、<a href="reference/follower-node/">跟随节点</a>或<a href="reference/consensus-node/">一致性节点</a>查看调用关系。</li>
 </ul>
+<h2 id="_6">版本与支持<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p>本手册对应 Ubuntu 20.04 LTS、ROS Noetic、PX4 Autopilot v1.15.0、Gazebo Classic 和 Python 3。6 机编队示例适用于固定翼或垂起固定翼。</p>
+<p><a href="guide/version-notes/">版本与适用范围</a>　·　<a href="8%E7%9B%B8%E5%85%B3%E9%93%BE%E6%8E%A5/">常见问题与相关链接</a></p>
 <p>ROS 2、ArduPilot、混合机型编队和新增传感器不属于当前源码已经提供的功能，详见<a href="guide/version-notes/">当前版本说明与边界</a>。</p>
 <div class="admonition warning">
 <p class="admonition-title">仿真安全说明</p>
@@ -271,7 +278,7 @@ PX4 SITL
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="1%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/" class="btn btn-neutral float-right" title="本机环境配置">Next <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="1%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/" class="btn btn-neutral float-right" title="本机安装">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
@@ -316,5 +323,5 @@ PX4 SITL
 
 <!--
 MkDocs version : 1.6.1
-Build Date UTC : 2026-08-23 03:31:53.181345+00:00
+Build Date UTC : 2026-12-27 10:06:27.695739+00:00
 -->
